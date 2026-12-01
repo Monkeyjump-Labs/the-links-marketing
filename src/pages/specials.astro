@@ -21,7 +21,8 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHead from '../components/venue/SectionHead.astro';
 import { buttonClasses } from '../lib/buttons';
-import { getVenue } from '../lib/venues';
+import { getVenue, telHref } from '../lib/venues';
+import linksmasDayOneFlyer from '../assets/images/linksmas-day-01-lakeville.webp';
 import turkeyShootoutFlyer from '../assets/images/turkey-shootout-lakeville.webp';
 import lakevilleTuesday from '../assets/images/half-price-tuesdays-lakeville.jpg';
 import stillwaterTuesday from '../assets/images/half-price-tuesdays-stillwater.webp';
@@ -43,7 +44,7 @@ const metadata = {
   metaTitle: 'Specials — The Links, Lakeville & Stillwater MN',
   metaDescription: showHalfPriceTuesdays
     ? 'Half-Price Tuesdays at The Links in Lakeville and Stillwater, the Turkey Shootout contest at Lakeville, and gift cards.'
-    : 'The Turkey Shootout contest at The Links of Lakeville, November 23 to December 6, plus gift cards for Lakeville and Stillwater.',
+    : '25 Days of LinksMas and the Turkey Shootout contest at The Links of Lakeville, plus gift cards for Lakeville and Stillwater.',
 };
 ---
 
@@ -56,7 +57,7 @@ const metadata = {
         {
           showHalfPriceTuesdays
             ? 'Half-price simulator bays every Tuesday, at both locations. Lakeville also has specials this week.'
-            : 'The Turkey Shootout at our Lakeville location, and gift cards for either location.'
+            : '25 Days of LinksMas and the Turkey Shootout at our Lakeville location, and gift cards for either location.'
         }
       </p>
     </div>
@@ -111,7 +112,66 @@ const metadata = {
         )
       }
 
+      {
+        /*
+        LINKSMAS, DAY 1. The offer is good on its one day only: take this card
+        down afterwards, and put the intro sentence and search description back.
+        The flyer prints no calendar date, so none is stated here.
+      */
+      }
       <article class:list={[showHalfPriceTuesdays ? 'border-t-hairline' : 'border-t-score', 'border-navy py-s7']}>
+        <div class="grid gap-s7 lg:grid-cols-2 lg:items-start lg:gap-s9">
+          <Image
+            src={linksmasDayOneFlyer}
+            widths={[480, 720]}
+            width={720}
+            quality={60}
+            sizes="(min-width: 1024px) 480px, 100vw"
+            alt="Flyer for the 1st Day of the 25 Days of LinksMas at The Links of Lakeville: buy 2 hours of sim time and get the 3rd for free. Call 612-699-0526 or visit thelinks.golf for more information. Lakeville location only. Not valid with any other discount or promotion. Valid only day of promotion. See store for more details. While supplies last if applicable. We reserve the right to cancel the promotion at any time."
+            class="w-full"
+          />
+          <div>
+            <p class="caps-label text-label-sm text-inkMuted">25 Days of LinksMas · Lakeville Location Only</p>
+            <h3 class="mt-s3 text-row leading-display font-extrabold tracking-display text-ink">
+              The 1st Day of the 25 Days of LinksMas
+            </h3>
+            <p class="mt-s5 border-l-slab border-ember pl-s4 text-lead leading-body text-inkBody">
+              Buy 2 hours of sim time and get the 3rd for free!
+            </p>
+            {
+              lakeville && (
+                <p class="mt-s5 text-body leading-body text-inkBody">
+                  Call{' '}
+                  <a href={telHref(lakeville.data.phone)} class="underline">
+                    {lakeville.data.phone}
+                  </a>{' '}
+                  for more information.
+                </p>
+              )
+            }
+            <p class="mt-s5 text-small leading-body text-inkMuted">
+              Not valid with any other discount or promotion. Valid only day of promotion. See store for more details.
+              While supplies last if applicable. We reserve the right to cancel the promotion at any time.
+            </p>
+            {
+              lakeville && (
+                <a
+                  href={lakeville.data.bookingUrl}
+                  class={buttonClasses('md', 'primary') + ' mt-s6'}
+                  target="_blank"
+                  rel="noopener"
+                  data-analytics="specials:book-lakeville-linksmas"
+                >
+                  Book your bay <span aria-hidden="true">→</span>
+                  <span class="sr-only">(opens the Lakeville booking page in a new tab)</span>
+                </a>
+              )
+            }
+          </div>
+        </div>
+      </article>
+
+      <article class="border-t-hairline border-navy py-s7">
         <div class="grid gap-s7 lg:grid-cols-2 lg:items-start lg:gap-s9">
           <Image
             src={turkeyShootoutFlyer}
