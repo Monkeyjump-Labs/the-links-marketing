@@ -22,7 +22,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHead from '../components/venue/SectionHead.astro';
 import { buttonClasses } from '../lib/buttons';
 import { getVenue } from '../lib/venues';
-import cyberMondayFlyer from '../assets/images/cyber-monday-gift-cards.webp';
 import turkeyShootoutFlyer from '../assets/images/turkey-shootout-lakeville.webp';
 import lakevilleTuesday from '../assets/images/half-price-tuesdays-lakeville.jpg';
 import stillwaterTuesday from '../assets/images/half-price-tuesdays-stillwater.webp';
@@ -44,7 +43,7 @@ const metadata = {
   metaTitle: 'Specials — The Links, Lakeville & Stillwater MN',
   metaDescription: showHalfPriceTuesdays
     ? 'Half-Price Tuesdays at The Links in Lakeville and Stillwater, the Turkey Shootout contest at Lakeville, and gift cards.'
-    : 'Cyber Monday, November 30: 20% off gift cards at The Links in Lakeville and Stillwater. Plus the Turkey Shootout contest at Lakeville.',
+    : 'The Turkey Shootout contest at The Links of Lakeville, November 23 to December 6, plus gift cards for Lakeville and Stillwater.',
 };
 ---
 
@@ -57,56 +56,9 @@ const metadata = {
         {
           showHalfPriceTuesdays
             ? 'Half-price simulator bays every Tuesday, at both locations. Lakeville also has specials this week.'
-            : 'Cyber Monday gift card savings on November 30, and the Turkey Shootout at our Lakeville location.'
+            : 'The Turkey Shootout at our Lakeville location, and gift cards for either location.'
         }
       </p>
-    </div>
-  </section>
-
-  {
-    /*
-    CYBER MONDAY. Monday, November 30 only: take this band down after that date,
-    and put the intro sentence and search description above back.
-  */
-  }
-  <section class="scroll-mt-s8 bg-greige" id="cyber-monday">
-    <div class="mx-auto max-w-content px-gutter py-section lg:px-gutter-lg lg:py-section-lg">
-      <SectionHead>Cyber Monday</SectionHead>
-      <article class="border-t-score border-navy py-s7">
-        <div class="grid gap-s7 lg:grid-cols-2 lg:items-start lg:gap-s9">
-          <Image
-            src={cyberMondayFlyer}
-            widths={[480, 720]}
-            width={720}
-            quality={60}
-            sizes="(min-width: 1024px) 480px, 100vw"
-            alt="Flyer for Cyber Monday at The Links, today only, November 30: 20% off gift cards. Minimum load $25, maximum load $1,000, maximum discount $200. Physical gift cards are available for the Lakeville location, just ask for the discount. Online eGift cards for both locations use promo code CYBERMONDAY26 at thelinks.golf/gift-cards. Make sure to choose the correct location."
-            class="w-full"
-          />
-          <div>
-            <p class="caps-label text-label-sm text-inkMuted">Monday, November 30 Only · Lakeville & Stillwater</p>
-            <h3 class="mt-s3 text-row leading-display font-extrabold tracking-display text-ink">20% off gift cards</h3>
-            <p class="mt-s5 border-l-slab border-ember pl-s4 text-lead leading-body text-inkBody">
-              The perfect gift for every golfer on your list.
-            </p>
-            <ul class="mt-s5 list-disc space-y-s2 pl-s6 text-body leading-body text-inkBody">
-              <li>
-                <strong>Online, both locations:</strong> eGift cards with promo code <strong>CYBERMONDAY26</strong>
-              </li>
-              <li><strong>In person, Lakeville:</strong> physical gift cards, just ask for the discount</li>
-              <li>Minimum load $25, maximum load $1,000, maximum discount $200</li>
-            </ul>
-            <p class="mt-s5 text-small leading-body text-inkMuted">Make sure to choose the correct location.</p>
-            <a
-              href="/gift-cards/"
-              class={buttonClasses('md', 'primary') + ' mt-s6'}
-              data-analytics="specials:buy-gift-card-cyber-monday"
-            >
-              Buy a gift card <span aria-hidden="true">→</span>
-            </a>
-          </div>
-        </div>
-      </article>
     </div>
   </section>
 
