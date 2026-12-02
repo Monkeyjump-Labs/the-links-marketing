@@ -25,14 +25,17 @@ const currentPath = Astro.url.pathname;
    * SECOND ROW once the 7-item nav and the switcher together outgrew the
    * container, which read as a broken sticky header at ~1440px.
    *
-   * Fix: wrapping is now mobile-only (`lg:flex-nowrap`), the nav is allowed to
-   * shrink instead of pushing (`lg:min-w-0`), and the nav's own gap tightens a
-   * step at lg and relaxes again at xl. The right-hand cluster never wraps.
+   * Fix: wrapping stops at the one-row breakpoint (`xl:flex-nowrap`) and the nav
+   * is allowed to shrink instead of pushing (`xl:min-w-0`). The right-hand
+   * cluster never wraps.
+   *
+   * The breakpoint moved from lg to xl when Gift Cards became the tenth link
+   * (2026-12-02): at 1024px the links ran underneath the Book button.
    */
 }
 <header class="z-sticky border-b border-ink/20 bg-white/95 backdrop-blur">
   <div
-    class="mx-auto flex max-w-content flex-wrap items-center gap-x-6 gap-y-3 px-gutter py-3 lg:flex-nowrap lg:px-gutter-lg"
+    class="mx-auto flex max-w-content flex-wrap items-center gap-x-6 gap-y-3 px-gutter py-3 lg:px-gutter-lg xl:flex-nowrap"
   >
     <a href="/" class="flex min-h-tap shrink-0 items-center" aria-label={`${siteName} — home`}>
       {
@@ -45,8 +48,8 @@ const currentPath = Astro.url.pathname;
       <Image src={linksLogo} alt="" width={1006} height={389} class="h-9 w-auto md:h-10" />
     </a>
 
-    <nav aria-label="Main" class="order-3 w-full lg:order-none lg:w-auto lg:min-w-0 lg:flex-1">
-      <ul class="flex flex-wrap gap-x-5 gap-y-2 lg:flex-nowrap lg:gap-x-4 xl:gap-x-5">
+    <nav aria-label="Main" class="order-3 w-full xl:order-none xl:w-auto xl:min-w-0 xl:flex-1">
+      <ul class="flex flex-wrap gap-x-5 gap-y-2 xl:flex-nowrap">
         {
           nav.map((link) => (
             <li>
