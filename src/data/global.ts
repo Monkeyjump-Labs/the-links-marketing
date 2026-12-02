@@ -43,6 +43,9 @@ export const globalData = {
     { label: 'Contests', href: '/contests/' },
     { label: 'Memberships', href: '/memberships/' },
     { label: 'Specials', href: '/specials/' },
+    // Added at the owner's request (2026-12-02). The footer renders `nav` too,
+    // so it is not repeated in `footerLinks`.
+    { label: 'Gift Cards', href: '/gift-cards/' },
     { label: 'Events', href: '/events/' },
     { label: 'Food & Drink', href: '/menu/' },
     { label: 'Contact', href: '/contact/' },
@@ -54,7 +57,6 @@ export const globalData = {
     { label: 'Juniors', href: '/juniors/' },
     { label: 'Simulators', href: '/simulators/' },
     { label: 'GolfZon Hole Data', href: '/golfzon-hole-data/' },
-    { label: 'Gift Cards', href: '/gift-cards/' },
     { label: 'Specials', href: '/specials/' },
     { label: 'FAQs', href: '/faq/' },
     /**
