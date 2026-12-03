@@ -122,7 +122,7 @@ const facts: { label: string; value?: string; reason?: string }[] = isArchive
       {
         d.state === 'full' ? (
           <>
-            <s>{d.name}</s> FULL
+            <s>{d.name}</s> {d.fillNote ? <span class="font-semibold text-inkMuted">({d.fillNote})</span> : 'FULL'}
           </>
         ) : (
           <>
