@@ -23,7 +23,6 @@ import SectionHead from '../components/venue/SectionHead.astro';
 import { buttonClasses } from '../lib/buttons';
 import { getVenue, telHref } from '../lib/venues';
 import linksmasDayOneFlyer from '../assets/images/linksmas-day-01-lakeville.webp';
-import turkeyShootoutFlyer from '../assets/images/turkey-shootout-lakeville.webp';
 import lakevilleTuesday from '../assets/images/half-price-tuesdays-lakeville.jpg';
 import stillwaterTuesday from '../assets/images/half-price-tuesdays-stillwater.webp';
 
@@ -43,8 +42,8 @@ const stillwater = await getVenue('stillwater');
 const metadata = {
   metaTitle: 'Specials — The Links, Lakeville & Stillwater MN',
   metaDescription: showHalfPriceTuesdays
-    ? 'Half-Price Tuesdays at The Links in Lakeville and Stillwater, the Turkey Shootout contest at Lakeville, and gift cards.'
-    : '25 Days of LinksMas and the Turkey Shootout contest at The Links of Lakeville, plus gift cards for Lakeville and Stillwater.',
+    ? 'Half-Price Tuesdays at The Links in Lakeville and Stillwater, plus gift cards.'
+    : '25 Days of LinksMas at The Links of Lakeville, plus gift cards for Lakeville and Stillwater.',
 };
 ---
 
@@ -57,7 +56,7 @@ const metadata = {
         {
           showHalfPriceTuesdays
             ? 'Half-price simulator bays every Tuesday, at both locations. Lakeville also has specials this week.'
-            : '25 Days of LinksMas and the Turkey Shootout at our Lakeville location, and gift cards for either location.'
+            : '25 Days of LinksMas at our Lakeville location, and gift cards for either location.'
         }
       </p>
     </div>
@@ -67,8 +66,6 @@ const metadata = {
   <section class="scroll-mt-s8 bg-white" id="lakeville">
     <div class="mx-auto max-w-content px-gutter py-section lg:px-gutter-lg lg:py-section-lg">
       <SectionHead>Lakeville Specials</SectionHead>
-      {/* The Turkey Shootout runs Nov 23 to Dec 6. Take it down when those dates pass. */}
-
       {
         showHalfPriceTuesdays && (
           <article class="border-t-score border-navy py-s7">
@@ -167,44 +164,6 @@ const metadata = {
                 </a>
               )
             }
-          </div>
-        </div>
-      </article>
-
-      <article class="border-t-hairline border-navy py-s7">
-        <div class="grid gap-s7 lg:grid-cols-2 lg:items-start lg:gap-s9">
-          <Image
-            src={turkeyShootoutFlyer}
-            widths={[480, 720]}
-            width={720}
-            quality={60}
-            sizes="(min-width: 1024px) 480px, 100vw"
-            alt="Flyer for the Turkey Shootout, a bi-weekly contest at The Links of Lakeville, powered by Fareway: November 23 to December 6, best ball stroke play, 18 holes, teams of 2, $15 per player, with live net and gross leaderboards and automatic payouts. You must make your own tee times."
-            class="w-full"
-          />
-          <div>
-            <p class="caps-label text-label-sm text-inkMuted">November 23 to December 6 · Lakeville Location Only</p>
-            <h3 class="mt-s3 text-row leading-display font-extrabold tracking-display text-ink">Turkey Shootout</h3>
-            <p class="mt-s5 border-l-slab border-ember pl-s4 text-lead leading-body text-inkBody">
-              Compete at The Links of Lakeville, climb the leaderboard and get paid.
-            </p>
-            <ul class="mt-s5 list-disc space-y-s2 pl-s6 text-body leading-body text-inkBody">
-              <li>Format: best ball stroke play, 18 holes, teams of 2</li>
-              <li>Entry fee: $15 per player</li>
-              <li>You must make your own tee times</li>
-              <li>Live net and gross leaderboards, with automatic payouts</li>
-            </ul>
-            <p class="mt-s5 text-body leading-body text-inkBody">
-              How to join: download the Fareway app, scan the QR code on the flyer, sign up and start playing. Track
-              your live standings in the app.
-            </p>
-            <a
-              href="/contests/"
-              class={buttonClasses('md', 'primary') + ' mt-s6'}
-              data-analytics="specials:contest-turkey-shootout"
-            >
-              Register for the contest <span aria-hidden="true">→</span>
-            </a>
           </div>
         </div>
       </article>
