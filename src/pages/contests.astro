@@ -4,11 +4,16 @@
  * job is to make the venue choice, because a registration is per location and the
  * two venues run separate contests. Same shape as the gift-cards venue pair.
  *
- * Both URLs live in `global.ts` (`external.contests*`). Nothing here states a
- * date, prize or fee — those are on Ply, and repeating them here would be a fact
- * we have not verified.
+ * Both URLs live in `global.ts` (`external.contests*`). The one contest described
+ * here is the Turkey Shootout (moved from `/specials` on 2026-12-03). Its facts
+ * are read off its flyer: change the flyer and the text together. It runs Nov 23
+ * to Dec 6, so take it down when those dates pass. State no other date, prize or
+ * fee here without a source.
  */
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import turkeyShootoutFlyer from '../assets/images/turkey-shootout-lakeville.webp';
+import { buttonClasses } from '../lib/buttons';
 import { globalData } from '../data/global';
 
 const metadata = {
@@ -36,7 +41,49 @@ const venues = [
 <BaseLayout metadata={metadata}>
   <section class="mx-auto max-w-content px-gutter py-section lg:px-gutter-lg">
     <h1 class="text-4xl font-bold lg:text-5xl">Contests</h1>
-    <p class="mt-4 max-w-2xl text-lg text-inkMuted">
+
+    <article class="mt-10 border-t-score border-navy py-s7">
+      <div class="grid gap-s7 lg:grid-cols-2 lg:items-start lg:gap-s9">
+        <Image
+          src={turkeyShootoutFlyer}
+          widths={[480, 720]}
+          width={720}
+          quality={60}
+          sizes="(min-width: 1024px) 480px, 100vw"
+          alt="Flyer for the Turkey Shootout, a bi-weekly contest at The Links of Lakeville, powered by Fareway: November 23 to December 6, best ball stroke play, 18 holes, teams of 2, $15 per player, with live net and gross leaderboards and automatic payouts. You must make your own tee times."
+          class="w-full"
+        />
+        <div>
+          <p class="caps-label text-label-sm text-inkMuted">November 23 to December 6 · Lakeville Location Only</p>
+          <h2 class="mt-s3 text-row leading-display font-extrabold tracking-display text-ink">Turkey Shootout</h2>
+          <p class="mt-s5 border-l-slab border-ember pl-s4 text-lead leading-body text-inkBody">
+            Compete at The Links of Lakeville, climb the leaderboard and get paid.
+          </p>
+          <ul class="mt-s5 list-disc space-y-s2 pl-s6 text-body leading-body text-inkBody">
+            <li>Format: best ball stroke play, 18 holes, teams of 2</li>
+            <li>Entry fee: $15 per player</li>
+            <li>You must make your own tee times</li>
+            <li>Live net and gross leaderboards, with automatic payouts</li>
+          </ul>
+          <p class="mt-s5 text-body leading-body text-inkBody">
+            How to join: download the Fareway app, scan the QR code on the flyer, sign up and start playing. Track your
+            live standings in the app.
+          </p>
+          <a
+            href={globalData.external.contestsLakeville}
+            class={buttonClasses('md', 'primary') + ' mt-s6'}
+            target="_blank"
+            rel="noopener"
+            data-analytics="contests:register-turkey-shootout"
+          >
+            Register for the contest <span aria-hidden="true">→</span>
+            <span class="sr-only">(opens Ply in a new tab)</span>
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <p class="mt-10 max-w-2xl text-lg text-inkMuted">
       Pick your location to register. You will finish signing up on the Fareway app.
     </p>
 
