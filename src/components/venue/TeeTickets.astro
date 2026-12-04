@@ -41,6 +41,7 @@
  * the link goes. Keyboard focus gets the same treatment as hover.
  *
  * Rules of use: dark ground only, once per page, at most three tickets.
+ * Also used on `/specials` as two venue jump tickets, at CJ's request (2026-12-04).
  */
 export interface TeeTicket {
   /** Where the ticket points — usually an in-page anchor. */
@@ -72,7 +73,7 @@ const { tickets, class: className = '' } = Astro.props;
 const TILT = ['lg:-rotate-1', 'lg:rotate-0', 'lg:rotate-1'];
 ---
 
-<ul class:list={['grid gap-s6 lg:grid-cols-3 lg:gap-s5', className]}>
+<ul class:list={['grid gap-s6 lg:gap-s5', tickets.length === 2 ? 'lg:grid-cols-2' : 'lg:grid-cols-3', className]}>
   {
     tickets.map((t, i) => (
       <li>

@@ -20,6 +20,7 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHead from '../components/venue/SectionHead.astro';
+import TeeTickets from '../components/venue/TeeTickets.astro';
 import { buttonClasses } from '../lib/buttons';
 import { getVenue } from '../lib/venues';
 import linksmasDayFourFlyer from '../assets/images/linksmas-day-04-lakeville.webp';
@@ -83,6 +84,27 @@ const metadata = {
     ? 'Half-Price Tuesdays at The Links in Lakeville and Stillwater, plus gift cards.'
     : '25 Days of LinksMas at The Links in Lakeville and Stillwater, plus gift cards.',
 };
+
+/** Jump tickets in the hero, one per venue section that renders. */
+const tickets = [
+  { slug: 'lakeville', title: 'Lakeville', where: 'South Metro', show: true },
+  {
+    slug: 'stillwater',
+    title: 'Stillwater',
+    where: 'East Metro',
+    show: stillwaterLinksmasDays.length > 0 || showHalfPriceTuesdays,
+  },
+]
+  .filter((t) => t.show)
+  .map((t) => ({
+    href: '#' + t.slug,
+    admit: 'Admit your crew',
+    where: t.where,
+    title: t.title,
+    tagline: `Current specials at The Links of ${t.title}.`,
+    stub: `See ${t.title} specials`,
+    analytics: 'specials:jump-' + t.slug,
+  }));
 ---
 
 <BaseLayout metadata={metadata}>
@@ -97,6 +119,11 @@ const metadata = {
             : '25 Days of LinksMas at both locations, and gift cards for either location.'
         }
       </p>
+      {
+        /* style-exception: tee tickets (tilt, rounded corners, notches), the same
+          set as /leagues, asked for here by CJ 2026-12-04. */
+      }
+      <TeeTickets class="mt-s8" tickets={tickets} />
     </div>
   </section>
 
