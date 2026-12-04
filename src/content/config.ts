@@ -283,7 +283,7 @@ const leagues = defineCollection({
     format: z.string().optional(),
     night: z.string().optional(),
     startDate: z.string().optional(),
-    /** How full an OPEN league is, e.g. "75% full". Shown beside the name. Leave blank to show nothing. */
+    /** How full a league is, e.g. "75% full". Shown in brackets beside the name. Blank shows nothing when open, and FULL when full. */
     fillNote: z.string().optional(),
     weeks: z.number().optional(),
     /**
