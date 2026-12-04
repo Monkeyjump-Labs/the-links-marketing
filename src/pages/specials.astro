@@ -22,8 +22,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHead from '../components/venue/SectionHead.astro';
 import { buttonClasses } from '../lib/buttons';
 import { getVenue, telHref } from '../lib/venues';
-import linksmasDayThreeFlyer from '../assets/images/linksmas-day-03-lakeville.webp';
 import linksmasDayFourFlyer from '../assets/images/linksmas-day-04-lakeville.webp';
+import linksmasDayFiveFlyer from '../assets/images/linksmas-day-05-lakeville.webp';
 import lakevilleTuesday from '../assets/images/half-price-tuesdays-lakeville.jpg';
 import stillwaterTuesday from '../assets/images/half-price-tuesdays-stillwater.webp';
 
@@ -44,18 +44,19 @@ const linksmasTerms =
 /** One entry per LinksMas flyer, shown in this order. */
 const linksmasDays = [
   {
-    ordinal: '3rd',
-    validOn: 'December 3',
-    flyer: linksmasDayThreeFlyer,
-    theme: 'Ugly Sweater Thursday',
-    offer: 'Wear an ugly sweater, get 20% off bay time.',
-  },
-  {
     ordinal: '4th',
     validOn: 'December 4',
     flyer: linksmasDayFourFlyer,
     theme: 'Office Party Friday',
     offer: 'Book a holiday party of 8+ for any December date, get a free appetizer platter.',
+  },
+  {
+    ordinal: '5th',
+    validOn: 'December 5',
+    flyer: linksmasDayFiveFlyer,
+    theme: 'Family Swing Saturday',
+    offer:
+      'Kids under 12 get free pop and boneless wings with a paying adult. Limited to 1 order of pop and 1 order of boneless wings.',
   },
 ];
 
