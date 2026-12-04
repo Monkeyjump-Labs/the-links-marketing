@@ -1,0 +1,79 @@
+---
+/**
+ * One 25 Days of LinksMas offer on `/specials`: the flyer beside the same facts
+ * as HTML text. Used by both venue sections, so the two cannot drift apart.
+ */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import { buttonClasses } from '../../lib/buttons';
+import { telHref } from '../../lib/venues';
+
+interface Props {
+  day: {
+    ordinal: string;
+    when: string;
+    flyer: ImageMetadata;
+    theme: string;
+    offer: string;
+  };
+  venueName: 'Lakeville' | 'Stillwater';
+  phone?: string;
+  bookingUrl?: string;
+  /** The first article under a section heading takes the heavier rule. */
+  first: boolean;
+}
+
+const { day, venueName, phone, bookingUrl, first } = Astro.props;
+
+/** The fine print along the foot of every LinksMas flyer. */
+const terms =
+  'Not valid with any other discount or promotion. Valid only day of promotion. See store for more details. While supplies last if applicable. We reserve the right to cancel the promotion at any time.';
+---
+
+<article class:list={[first ? 'border-t-score' : 'border-t-hairline', 'border-navy py-s7']}>
+  <div class="grid gap-s7 lg:grid-cols-2 lg:items-start lg:gap-s9">
+    <Image
+      src={day.flyer}
+      widths={[480, 560]}
+      width={560}
+      quality={22}
+      sizes="(min-width: 1024px) 480px, 100vw"
+      alt={`Flyer for the ${day.ordinal} Day of the 25 Days of LinksMas at The Links of ${venueName}, ${day.theme}: ${day.offer} ${day.when}. ${phone ? `Call ${phone} or visit` : 'Visit'} thelinks.golf for more information. ${venueName} location only. ${terms}`}
+      class="w-full"
+    />
+    <div>
+      <p class="caps-label text-label-sm text-inkMuted">25 Days of LinksMas · {venueName} Location Only</p>
+      <h3 class="mt-s3 text-row leading-display font-extrabold tracking-display text-ink">
+        The {day.ordinal} Day of the 25 Days of LinksMas
+      </h3>
+      <p class="mt-s3 text-body leading-body font-bold text-ink">{day.theme} · {day.when}</p>
+      <p class="mt-s5 border-l-slab border-ember pl-s4 text-lead leading-body text-inkBody">{day.offer}</p>
+      {
+        phone && (
+          <p class="mt-s5 text-body leading-body text-inkBody">
+            Call{' '}
+            <a href={telHref(phone)} class="underline">
+              {phone}
+            </a>{' '}
+            for more information.
+          </p>
+        )
+      }
+      <p class="mt-s5 text-small leading-body text-inkMuted">{terms}</p>
+      {
+        bookingUrl && (
+          <a
+            href={bookingUrl}
+            class={buttonClasses('md', 'primary') + ' mt-s6'}
+            target="_blank"
+            rel="noopener"
+            data-analytics={`specials:book-${venueName.toLowerCase()}-linksmas`}
+          >
+            Book your bay <span aria-hidden="true">→</span>
+            <span class="sr-only">(opens the {venueName} booking page in a new tab)</span>
+          </a>
+        )
+      }
+    </div>
+  </div>
+</article>

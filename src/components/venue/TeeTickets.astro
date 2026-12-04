@@ -41,12 +41,13 @@
  * the link goes. Keyboard focus gets the same treatment as hover.
  *
  * Rules of use: dark ground only, once per page, at most three tickets.
+ * Also used on `/specials` as two venue jump tickets, at CJ's request (2026-12-04).
  */
 export interface TeeTicket {
   /** Where the ticket points — usually an in-page anchor. */
   href: string;
-  /** Left-hand caps label, e.g. "Admit your crew". */
-  admit: string;
+  /** Left-hand caps label, e.g. "Admit your crew". Leave out for none. */
+  admit?: string;
   /** Right-hand caps label, e.g. "South Metro". */
   where: string;
   /** The big name, e.g. "Lakeville". */
@@ -72,7 +73,7 @@ const { tickets, class: className = '' } = Astro.props;
 const TILT = ['lg:-rotate-1', 'lg:rotate-0', 'lg:rotate-1'];
 ---
 
-<ul class:list={['grid gap-s6 lg:grid-cols-3 lg:gap-s5', className]}>
+<ul class:list={['grid gap-s6 lg:gap-s5', tickets.length === 2 ? 'lg:grid-cols-2' : 'lg:grid-cols-3', className]}>
   {
     tickets.map((t, i) => (
       <li>
@@ -89,8 +90,8 @@ const TILT = ['lg:-rotate-1', 'lg:rotate-0', 'lg:rotate-1'];
         >
           <div class="flex flex-1 flex-col gap-s3 p-s5">
             <div class="flex items-start justify-between gap-s4">
-              <span class="caps-label text-label-sm text-inkMuted">{t.admit}</span>
-              <span class="caps-label text-label-sm text-ember">{t.where}</span>
+              {t.admit && <span class="caps-label text-label-sm text-inkMuted">{t.admit}</span>}
+              <span class="caps-label ml-auto text-label-sm text-ember">{t.where}</span>
             </div>
             <span class="font-display text-row leading-display font-extrabold tracking-display-tight">{t.title}</span>
             <span class="text-small leading-body text-inkBody">{t.tagline}</span>
