@@ -11,8 +11,8 @@
  * Every figure below is read off a flyer image, which is the source of truth. The
  * image alone is not enough — prices and offers are HTML text on this site — so
  * the same facts are repeated as text. Change a flyer and its text together.
- * The Stillwater flyer states the bay discount only; nothing is claimed for
- * Stillwater drinks.
+ * The Stillwater Tuesdays flyer states the bay discount only; nothing is claimed for
+ * Stillwater Tuesday drinks.
  *
  * The gift card band has no flyer. Its facts are the ones published on
  * `/gift-cards/`; if one changes there, change it here.
@@ -21,42 +21,56 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHead from '../components/venue/SectionHead.astro';
 import { buttonClasses } from '../lib/buttons';
-import { getVenue, telHref } from '../lib/venues';
+import { getVenue } from '../lib/venues';
 import linksmasDayFourFlyer from '../assets/images/linksmas-day-04-lakeville.webp';
 import linksmasDayFiveFlyer from '../assets/images/linksmas-day-05-lakeville.webp';
+import linksmasDayFourStillwaterFlyer from '../assets/images/linksmas-day-04-stillwater.webp';
+import linksmasDayFiveStillwaterFlyer from '../assets/images/linksmas-day-05-stillwater.webp';
+import LinksmasDay from '../components/venue/LinksmasDay.astro';
 import lakevilleTuesday from '../assets/images/half-price-tuesdays-lakeville.jpg';
 import stillwaterTuesday from '../assets/images/half-price-tuesdays-stillwater.webp';
 
 /**
  * SWITCH: Half-Price Tuesdays.
  * `false` hides every Half-Price Tuesdays block on this page (the Lakeville card,
- * the whole Stillwater band, the intro sentence and the search description).
+ * the Stillwater card, the intro sentence and the search description).
  * Nothing is deleted. To bring it back, change this to `true` and save.
- * While it is off, the Stillwater band does not render, because Tuesdays is its
- * only content.
  */
 const showHalfPriceTuesdays = false;
 
-/** The fine print along the foot of every LinksMas flyer. */
-const linksmasTerms =
-  'Not valid with any other discount or promotion. Valid only day of promotion. See store for more details. While supplies last if applicable. We reserve the right to cancel the promotion at any time.';
-
-/** One entry per LinksMas flyer, shown in this order. */
+/** One entry per LinksMas flyer, per venue, shown in this order. */
 const linksmasDays = [
   {
     ordinal: '4th',
-    validOn: 'December 4',
+    when: 'Valid only on December 4',
     flyer: linksmasDayFourFlyer,
     theme: 'Office Party Friday',
     offer: 'Book a holiday party of 8+ for any December date, get a free appetizer platter.',
   },
   {
     ordinal: '5th',
-    validOn: 'December 5',
+    when: 'Valid only on December 5',
     flyer: linksmasDayFiveFlyer,
     theme: 'Family Swing Saturday',
     offer:
       'Kids under 12 get free pop and boneless wings with a paying adult. Limited to 1 order of pop and 1 order of boneless wings.',
+  },
+];
+
+const stillwaterLinksmasDays = [
+  {
+    ordinal: '4th',
+    when: 'Valid anytime in December',
+    flyer: linksmasDayFourStillwaterFlyer,
+    theme: 'Office Party Friday',
+    offer: 'Book a holiday party of 8+ for any December date, get a free appetizer.',
+  },
+  {
+    ordinal: '5th',
+    when: 'Valid only on December 5',
+    flyer: linksmasDayFiveStillwaterFlyer,
+    theme: 'Family Swing Saturday',
+    offer: 'Kids under 12 get half-price pop and wings with a paying adult, all day.',
   },
 ];
 
@@ -67,7 +81,7 @@ const metadata = {
   metaTitle: 'Specials — The Links, Lakeville & Stillwater MN',
   metaDescription: showHalfPriceTuesdays
     ? 'Half-Price Tuesdays at The Links in Lakeville and Stillwater, plus gift cards.'
-    : '25 Days of LinksMas at The Links of Lakeville, plus gift cards for Lakeville and Stillwater.',
+    : '25 Days of LinksMas at The Links in Lakeville and Stillwater, plus gift cards.',
 };
 ---
 
@@ -80,7 +94,7 @@ const metadata = {
         {
           showHalfPriceTuesdays
             ? 'Half-price simulator bays every Tuesday, at both locations. Lakeville also has specials this week.'
-            : '25 Days of LinksMas at our Lakeville location, and gift cards for either location.'
+            : '25 Days of LinksMas at both locations, and gift cards for either location.'
         }
       </p>
     </div>
@@ -135,67 +149,84 @@ const metadata = {
 
       {
         /*
-        LINKSMAS. Each offer is good on its one day only: take its entry out of
-        `linksmasDays` at the top afterwards. When none are left, put the intro
-        sentence and search description back.
+        LINKSMAS. An offer good for one day only comes out of its venue's list at
+        the top afterwards. When both lists are empty, put the intro sentence and
+        search description back.
       */
       }
       {
         linksmasDays.map((day, i) => (
-          <article
-            class:list={[showHalfPriceTuesdays || i > 0 ? 'border-t-hairline' : 'border-t-score', 'border-navy py-s7']}
-          >
-            <div class="grid gap-s7 lg:grid-cols-2 lg:items-start lg:gap-s9">
-              <Image
-                src={day.flyer}
-                widths={[480, 640]}
-                width={640}
-                quality={45}
-                sizes="(min-width: 1024px) 480px, 100vw"
-                alt={`Flyer for the ${day.ordinal} Day of the 25 Days of LinksMas at The Links of Lakeville, ${day.theme}: ${day.offer} Valid only on ${day.validOn}. Call 612-699-0526 or visit thelinks.golf for more information. Lakeville location only. ${linksmasTerms}`}
-                class="w-full"
-              />
-              <div>
-                <p class="caps-label text-label-sm text-inkMuted">25 Days of LinksMas · Lakeville Location Only</p>
-                <h3 class="mt-s3 text-row leading-display font-extrabold tracking-display text-ink">
-                  The {day.ordinal} Day of the 25 Days of LinksMas
-                </h3>
-                <p class="mt-s3 text-body leading-body font-bold text-ink">
-                  {day.theme} · Valid only on {day.validOn}
-                </p>
-                <p class="mt-s5 border-l-slab border-ember pl-s4 text-lead leading-body text-inkBody">{day.offer}</p>
-                {lakeville && (
-                  <p class="mt-s5 text-body leading-body text-inkBody">
-                    Call{' '}
-                    <a href={telHref(lakeville.data.phone)} class="underline">
-                      {lakeville.data.phone}
-                    </a>{' '}
-                    for more information.
-                  </p>
-                )}
-                <p class="mt-s5 text-small leading-body text-inkMuted">{linksmasTerms}</p>
-                {lakeville && (
-                  <a
-                    href={lakeville.data.bookingUrl}
-                    class={buttonClasses('md', 'primary') + ' mt-s6'}
-                    target="_blank"
-                    rel="noopener"
-                    data-analytics="specials:book-lakeville-linksmas"
-                  >
-                    Book your bay <span aria-hidden="true">→</span>
-                    <span class="sr-only">(opens the Lakeville booking page in a new tab)</span>
-                  </a>
-                )}
-              </div>
-            </div>
-          </article>
+          <LinksmasDay
+            day={day}
+            venueName="Lakeville"
+            phone={lakeville?.data.phone}
+            bookingUrl={lakeville?.data.bookingUrl}
+            first={!showHalfPriceTuesdays && i === 0}
+          />
         ))
       }
     </div>
   </section>
 
+  {/* STILLWATER. Hidden when it has no LinksMas offer and Tuesdays is switched off. */}
+  {
+    (stillwaterLinksmasDays.length > 0 || showHalfPriceTuesdays) && (
+      <section class="scroll-mt-s8 bg-greige" id="stillwater">
+        <div class="mx-auto max-w-content px-gutter py-section lg:px-gutter-lg lg:py-section-lg">
+          <SectionHead>Stillwater Specials</SectionHead>
+
+          {showHalfPriceTuesdays && (
+            <article class="border-t-score border-navy py-s7">
+              <div class="grid gap-s7 lg:grid-cols-2 lg:items-start lg:gap-s9">
+                <Image
+                  src={stillwaterTuesday}
+                  widths={[480, 720]}
+                  width={720}
+                  quality={60}
+                  sizes="(min-width: 1024px) 480px, 100vw"
+                  alt="Flyer for Half-Price Tuesdays at The Links: 50% off all simulator bays."
+                  class="w-full"
+                />
+                <div>
+                  <p class="caps-label text-label-sm text-inkMuted">Every Tuesday · Stillwater Location Only</p>
+                  <h3 class="mt-s3 text-row leading-display font-extrabold tracking-display text-ink">
+                    Half-Price Tuesdays
+                  </h3>
+                  <p class="mt-s5 border-l-slab border-ember pl-s4 text-lead leading-body text-inkBody">
+                    50% off all simulator bays.
+                  </p>
+                  {stillwater && (
+                    <a
+                      href={stillwater.data.bookingUrl}
+                      class={buttonClasses('md', 'primary') + ' mt-s6'}
+                      target="_blank"
+                      rel="noopener"
+                      data-analytics="specials:book-stillwater-tuesday"
+                    >
+                      Book your bay <span aria-hidden="true">→</span>
+                      <span class="sr-only">(opens the Stillwater booking page in a new tab)</span>
+                    </a>
+                  )}
+                </div>
+              </div>
+            </article>
+          )}
+          {stillwaterLinksmasDays.map((day, i) => (
+            <LinksmasDay
+              day={day}
+              venueName="Stillwater"
+              phone={stillwater?.data.phone}
+              bookingUrl={stillwater?.data.bookingUrl}
+              first={!showHalfPriceTuesdays && i === 0}
+            />
+          ))}
+        </div>
+      </section>
+    )
+  }
+
   {/* GIFT CARDS. Same promise as the site pop-up; the button goes to the venue chooser. */}
-  <section class="scroll-mt-s8 bg-greige" id="gift-cards">
+  <section class="scroll-mt-s8 bg-white" id="gift-cards">
     <div class="mx-auto max-w-content px-gutter py-section lg:px-gutter-lg lg:py-section-lg">
       <SectionHead>Gift Cards</SectionHead>
       <article class="border-t-score border-navy py-s7">
@@ -219,50 +250,4 @@ const metadata = {
       </article>
     </div>
   </section>
-
-  {/* STILLWATER (Half-Price Tuesdays only; hidden by the switch at the top) */}
-  {
-    showHalfPriceTuesdays && (
-      <section class="scroll-mt-s8 bg-greige" id="stillwater">
-        <div class="mx-auto max-w-content px-gutter py-section lg:px-gutter-lg lg:py-section-lg">
-          <SectionHead>Stillwater Specials</SectionHead>
-
-          <article class="border-t-score border-navy py-s7">
-            <div class="grid gap-s7 lg:grid-cols-2 lg:items-start lg:gap-s9">
-              <Image
-                src={stillwaterTuesday}
-                widths={[480, 720]}
-                width={720}
-                quality={60}
-                sizes="(min-width: 1024px) 480px, 100vw"
-                alt="Flyer for Half-Price Tuesdays at The Links: 50% off all simulator bays."
-                class="w-full"
-              />
-              <div>
-                <p class="caps-label text-label-sm text-inkMuted">Every Tuesday · Stillwater Location Only</p>
-                <h3 class="mt-s3 text-row leading-display font-extrabold tracking-display text-ink">
-                  Half-Price Tuesdays
-                </h3>
-                <p class="mt-s5 border-l-slab border-ember pl-s4 text-lead leading-body text-inkBody">
-                  50% off all simulator bays.
-                </p>
-                {stillwater && (
-                  <a
-                    href={stillwater.data.bookingUrl}
-                    class={buttonClasses('md', 'primary') + ' mt-s6'}
-                    target="_blank"
-                    rel="noopener"
-                    data-analytics="specials:book-stillwater-tuesday"
-                  >
-                    Book your bay <span aria-hidden="true">→</span>
-                    <span class="sr-only">(opens the Stillwater booking page in a new tab)</span>
-                  </a>
-                )}
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-    )
-  }
 </BaseLayout>
