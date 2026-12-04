@@ -107,6 +107,8 @@ rules most load-bearing here:
 - **Leagues carry a waitlist in all three registration states** (`open` / `full` /
   `between`) and never dead-end. Zero of the 126 sites audited had one. This is the
   highest-value component on the site.
+  **Overridden on `/leagues`: CJ had every waitlist taken off that page
+  (2026-12-04). Do not add them back unless CJ asks.**
 - **Rates and hours live on ONE page** — the same decision moment.
 - **Seasonality is a field, not a second page.** Never ship `/rates` and
   `/rates-winter`; add a rate card and flip `current`.

@@ -20,20 +20,10 @@
  * register for yet" for a fortnight after registration opened if nobody did.
  * Check them whenever `state` changes on a live row.
  *
- * **The capture band is the largest thing after the hero**, deliberately. Across
- * all 126 audited simulator and golf-course sites, exactly ZERO offered a
- * waitlist, while 11% of league pages say "registration closed" and simply stop
- * (playbook-core.md §5). The one component nobody else has should not be a
- * footnote. (126 is the WHOLE audit — sim venues plus golf courses; the 96 in
- * `data/global.ts` is the sim-venue subset. Always name which. And keep the
- * comparison internal: it is a competitive claim about named third parties and
- * belongs in comments, never in copy a customer reads.)
- *
- * **The band is also this page's one ember field.** SUBPAGE-EXPLORATION §"Paper
- * quirks" flags that ember goes unused on dark-heavy pages, because every CTA on
- * a dark block inverts to an amber fill. A page that never shows the brand's
- * action colour is worth avoiding, so the capture band is ember at full strength
- * — once, like the homepage's.
+ * **No waitlists, at the owner's request (CJ, 2026-12-04).** The per-league
+ * forms and the general one in the ember band all came off. The band stays as
+ * the "registration is open" statement and is still the page's one ember field.
+ * Do not put a form back unless CJ asks.
  *
  * ── THE 2026 FALL SEASON LANDED 2026-09-04 ─────────────────────────────────
  *
@@ -73,8 +63,7 @@ import LeagueSchema from '../components/venue/LeagueSchema.astro';
 import SeasonTrack from '../components/venue/SeasonTrack.astro';
 import SectionHead from '../components/venue/SectionHead.astro';
 import TeeTickets from '../components/venue/TeeTickets.astro';
-import WaitlistForm from '../components/venue/WaitlistForm.astro';
-import { LEAGUE_WAITLIST_ID, upcomingSeason } from '../lib/leagues';
+import { upcomingSeason } from '../lib/leagues';
 
 const leagues = (await getCollection('leagues'))
   .filter((l) => l.data.published)
@@ -192,45 +181,24 @@ const steps = [
   </section>
 
   {
-    /* 3. THE CAPTURE BAND. The largest thing after the hero, and the page's one
-      ember field at full strength.
-
-      Nothing dark goes on this band: midnight on ember is 2.35:1 and navy
-      1.79:1 — the same measurement that forbids an ember fill on the hero, read
-      the other way round. The form therefore sits in a paper slab punched out of
-      the band, and inside that slab everything reverts to light-field styling. */
+    /* 3. THE REGISTRATION BAND — the page's one ember field at full strength.
+      Nothing dark goes on it: midnight on ember is 2.35:1 and navy 1.79:1. */
   }
-  <section class="on-accent-band bg-primary" id={LEAGUE_WAITLIST_ID}>
+  <section class="on-accent-band bg-primary">
     <div class="mx-auto max-w-content px-gutter py-section lg:px-gutter-lg lg:py-section-lg">
-      <div class="grid gap-s7 lg:grid-cols-2 lg:items-start lg:gap-s9">
-        <div>
-          <p class="caps-label text-white">Open now</p>
-          <h2 class="mt-s4 text-section leading-display font-extrabold tracking-display-tight text-white">
-            Registration is open for {season}
-          </h2>
-          <p class="mt-s5 text-lead leading-body text-surface">
-            Both venues are taking teams. Every league below has its own sign-up link — Lakeville and Stillwater
-            register in different places, so use the button on the night you want.
-          </p>
-          <p
-            class="my-s6 border-y-score border-white py-s4 font-display text-row leading-display font-bold tracking-display text-white"
-          >
-            Teams fill fastest in the first week.
-          </p>
-        </div>
-
-        {
-          /* The list survives an open season, and this is the state it was built
-            for as much as the empty one. A night that fills, or four nights that
-            all fall wrong, is exactly where 11% of the corpus says "registration
-            closed" and stops. Here it still ends somewhere. */
-        }
-        <WaitlistForm
-          listName="league-general"
-          heading="Can't make these nights?"
-          blurb="If a night fills or these dates do not suit, one email when the next season opens. Nothing else, ever."
-        />
-      </div>
+      <p class="caps-label text-white">Open now</p>
+      <h2 class="mt-s4 text-section leading-display font-extrabold tracking-display-tight text-white">
+        Registration is open for {season}
+      </h2>
+      <p class="mt-s5 max-w-prose-page text-lead leading-body text-surface">
+        Both venues are taking teams. Every league below has its own sign-up link — Lakeville and Stillwater register in
+        different places, so use the button on the night you want.
+      </p>
+      <p
+        class="mt-s6 max-w-prose-page border-y-score border-white py-s4 font-display text-row leading-display font-bold tracking-display text-white"
+      >
+        Teams fill fastest in the first week.
+      </p>
     </div>
   </section>
 

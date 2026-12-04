@@ -18,7 +18,7 @@
  *
  * **`status: 'archive'` is last season, drawn disabled.** Lakeville's four
  * documented leagues have already run, so they are shown as reference rather
- * than as something to join: no register link, no waitlist form of their own,
+ * than as something to join: no register link,
  * and a "Last season — closed" tag in the slot that normally carries the
  * registration state. It is a DATA state and not a page branch, so the client
  * flips a row back to `live` in Tina when the 2026 lineup lands and the block
@@ -35,16 +35,17 @@
  * replaced by the check-back note. Every measured pairing stays as it was.
  *
  * Leagues are the worst-executed page type in the corpus: 46% offer no way to
- * register, 50% state no price, 67% give no beginner reassurance. Every block
- * still ends in an action — an archived one points at the page's waitlist band
- * rather than dead-ending on a season nobody can join.
+ * register, 50% state no price, 67% give no beginner reassurance.
+ *
+ * **No waitlists, at the owner's request (CJ, 2026-12-04).** A full or
+ * between-seasons block states that and offers no form. Do not put one back
+ * unless CJ asks.
  */
 import type { CollectionEntry } from 'astro:content';
-import WaitlistForm from './WaitlistForm.astro';
 import ReadoutCell from './ReadoutCell.astro';
 import GapCell from './GapCell.astro';
 import { buttonClasses } from '../../lib/buttons';
-import { LEAGUE_WAITLIST_ID, formatLeagueDate } from '../../lib/leagues';
+import { formatLeagueDate } from '../../lib/leagues';
 
 interface Props {
   league: CollectionEntry<'leagues'>;
@@ -61,7 +62,7 @@ const stateLabel = isArchive
   ? 'Last season — closed'
   : {
       open: 'Registration open',
-      full: 'Full — waitlist open',
+      full: 'Full',
       between: 'Between seasons',
     }[d.state];
 
@@ -169,23 +170,9 @@ const facts: { label: string; value?: string; reason?: string }[] = isArchive
 
   <div class="mt-s6">
     {
-      /* An archived season has no action of its own — the register link and the
-        per-league waitlist would both be offers on something that has already
-        finished. It gets the check-back note and a route to the one live action
-        on the page instead, so the block still ends in somewhere to go. */
-      isArchive && (
-        <>
-          {d.nextSeasonNote && <p class="max-w-prose-page text-small leading-body text-inkMuted">{d.nextSeasonNote}</p>}
-          <p class="mt-s4">
-            <a
-              href={`#${LEAGUE_WAITLIST_ID}`}
-              class="inline-flex min-h-tap items-center font-bold text-inkBody underline decoration-2 underline-offset-4 transition-colors duration-fast ease-standard hover:text-ember"
-              data-analytics={`league-archive-waitlist:${league.id}`}
-            >
-              Get first word when the new schedule lands <span aria-hidden="true">→</span>
-            </a>
-          </p>
-        </>
+      /* An archived season has no action of its own, only the check-back note. */
+      isArchive && d.nextSeasonNote && (
+        <p class="max-w-prose-page text-small leading-body text-inkMuted">{d.nextSeasonNote}</p>
       )
     }
     {
@@ -202,17 +189,8 @@ const facts: { label: string; value?: string; reason?: string }[] = isArchive
       )
     }
     {
-      !isArchive && d.state !== 'open' && (
-        <>
-          {d.nextSeasonNote && (
-            <p class="mb-s5 max-w-prose-page text-small leading-body text-inkMuted">{d.nextSeasonNote}</p>
-          )}
-          <WaitlistForm
-            listName={`league-${league.id}`}
-            venue={d.venue}
-            heading={d.state === 'full' ? 'Join the waitlist' : 'Tell me when it opens'}
-          />
-        </>
+      !isArchive && d.state !== 'open' && d.nextSeasonNote && (
+        <p class="max-w-prose-page text-small leading-body text-inkMuted">{d.nextSeasonNote}</p>
       )
     }
   </div>

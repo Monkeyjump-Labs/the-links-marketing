@@ -243,8 +243,8 @@ const leagues = (await getCollection('leagues')).sort((a, b) => a.data.order - b
 const baseLeague = leagues[0];
 const leagueStates = [
   { state: 'open' as const, label: 'state: open — registers offsite' },
-  { state: 'full' as const, label: 'state: full — waitlist' },
-  { state: 'between' as const, label: 'state: between — notify me' },
+  { state: 'full' as const, label: 'state: full — no register button' },
+  { state: 'between' as const, label: 'state: between — no form' },
 ];
 const demoLeagues = leagueStates.map(({ state, label }) => ({
   label,
@@ -1069,8 +1069,9 @@ const screenLight = value('palette.screenLight');
 
       <h3 class="mt-10 text-lg font-bold" style={`color: ${navy};`}>LeagueBlock — all three registration states</h3>
       <p class="mt-1 max-w-prose-page text-sm" style={`color: ${inkMuted};`}>
-        One real league entry with <code>state</code> swapped, so the three are honestly comparable. No state is a dead end:
-        <code>open</code> registers, <code>full</code> and <code>between</code> both fall through to the waitlist.
+        One real league entry with <code>state</code> swapped, so the three are honestly comparable. Only an open league has
+        an action:
+        <code>open</code> registers, <code>full</code> and <code>between</code> show their state with no form.
       </p>
       <div class="mt-4 grid gap-8 lg:grid-cols-2">
         {

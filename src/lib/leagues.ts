@@ -8,9 +8,6 @@
  */
 import type { CollectionEntry } from 'astro:content';
 
-/** The waitlist band's anchor. Archived blocks link here rather than dead-ending. */
-export const LEAGUE_WAITLIST_ID = 'league-waitlist';
-
 /**
  * The season the page is ABOUT — which is the one still to come, never an
  * archived one.
