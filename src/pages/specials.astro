@@ -23,10 +23,10 @@ import SectionHead from '../components/venue/SectionHead.astro';
 import TeeTickets from '../components/venue/TeeTickets.astro';
 import { buttonClasses } from '../lib/buttons';
 import { getVenue } from '../lib/venues';
-import linksmasDayFourFlyer from '../assets/images/linksmas-day-04-lakeville.webp';
 import linksmasDayFiveFlyer from '../assets/images/linksmas-day-05-lakeville.webp';
-import linksmasDayFourStillwaterFlyer from '../assets/images/linksmas-day-04-stillwater.webp';
+import linksmasDaySixFlyer from '../assets/images/linksmas-day-06-lakeville.webp';
 import linksmasDayFiveStillwaterFlyer from '../assets/images/linksmas-day-05-stillwater.webp';
+import linksmasDaySixStillwaterFlyer from '../assets/images/linksmas-day-06-stillwater.webp';
 import LinksmasDay from '../components/venue/LinksmasDay.astro';
 import lakevilleTuesday from '../assets/images/half-price-tuesdays-lakeville.jpg';
 import stillwaterTuesday from '../assets/images/half-price-tuesdays-stillwater.webp';
@@ -42,13 +42,6 @@ const showHalfPriceTuesdays = false;
 /** One entry per LinksMas flyer, per venue, shown in this order. */
 const linksmasDays = [
   {
-    ordinal: '4th',
-    when: 'Valid only on December 4',
-    flyer: linksmasDayFourFlyer,
-    theme: 'Office Party Friday',
-    offer: 'Book a holiday party of 8+ for any December date, get a free appetizer platter.',
-  },
-  {
     ordinal: '5th',
     when: 'Valid only on December 5',
     flyer: linksmasDayFiveFlyer,
@@ -56,22 +49,29 @@ const linksmasDays = [
     offer:
       'Kids under 12 get free pop and boneless wings with a paying adult. Limited to 1 order of pop and 1 order of boneless wings.',
   },
+  {
+    ordinal: '6th',
+    when: 'Valid only on December 6',
+    flyer: linksmasDaySixFlyer,
+    theme: 'Santa’s Tailgate',
+    offer: 'Tailgate Bay for $129 (normally $149).',
+  },
 ];
 
 const stillwaterLinksmasDays = [
-  {
-    ordinal: '4th',
-    when: 'Valid anytime in December',
-    flyer: linksmasDayFourStillwaterFlyer,
-    theme: 'Office Party Friday',
-    offer: 'Book a holiday party of 8+ for any December date, get a free appetizer.',
-  },
   {
     ordinal: '5th',
     when: 'Valid only on December 5',
     flyer: linksmasDayFiveStillwaterFlyer,
     theme: 'Family Swing Saturday',
     offer: 'Kids under 12 get half-price pop and wings with a paying adult, all day.',
+  },
+  {
+    ordinal: '6th',
+    when: 'Valid only on December 6',
+    flyer: linksmasDaySixStillwaterFlyer,
+    theme: 'Santa’s Tailgate',
+    offer: '20% off sim time all day.',
   },
 ];
 
