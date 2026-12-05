@@ -24,6 +24,7 @@ import TeeTickets from '../components/venue/TeeTickets.astro';
 import { buttonClasses } from '../lib/buttons';
 import { getVenue } from '../lib/venues';
 import linksmasDayFiveFlyer from '../assets/images/linksmas-day-05-lakeville.webp';
+import linksmasDaySixFlyer from '../assets/images/linksmas-day-06-lakeville.webp';
 import linksmasDayFiveStillwaterFlyer from '../assets/images/linksmas-day-05-stillwater.webp';
 import LinksmasDay from '../components/venue/LinksmasDay.astro';
 import lakevilleTuesday from '../assets/images/half-price-tuesdays-lakeville.jpg';
@@ -46,6 +47,13 @@ const linksmasDays = [
     theme: 'Family Swing Saturday',
     offer:
       'Kids under 12 get free pop and boneless wings with a paying adult. Limited to 1 order of pop and 1 order of boneless wings.',
+  },
+  {
+    ordinal: '6th',
+    when: 'Valid only on December 6',
+    flyer: linksmasDaySixFlyer,
+    theme: 'Santa’s Tailgate',
+    offer: 'Tailgate Bay for $129 (normally $149).',
   },
 ];
 
