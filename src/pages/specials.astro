@@ -26,6 +26,7 @@ import { getVenue } from '../lib/venues';
 import linksmasDaySixFlyer from '../assets/images/linksmas-day-06-lakeville.webp';
 import linksmasDaySevenFlyer from '../assets/images/linksmas-day-07-lakeville.webp';
 import linksmasDaySixStillwaterFlyer from '../assets/images/linksmas-day-06-stillwater.webp';
+import linksmasDaySevenStillwaterFlyer from '../assets/images/linksmas-day-07-stillwater.webp';
 import LinksmasDay from '../components/venue/LinksmasDay.astro';
 import lakevilleTuesday from '../assets/images/half-price-tuesdays-lakeville.jpg';
 import stillwaterTuesday from '../assets/images/half-price-tuesdays-stillwater.webp';
@@ -63,6 +64,13 @@ const stillwaterLinksmasDays = [
     flyer: linksmasDaySixStillwaterFlyer,
     theme: 'Santa’s Tailgate',
     offer: '20% off sim time all day.',
+  },
+  {
+    ordinal: '7th',
+    when: 'Valid only on December 7',
+    flyer: linksmasDaySevenStillwaterFlyer,
+    theme: 'Merry Monday',
+    offer: '$35 per hour per bay, 8am to 5pm.',
   },
 ];
 
