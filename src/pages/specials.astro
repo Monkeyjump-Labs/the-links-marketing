@@ -24,6 +24,7 @@ import TeeTickets from '../components/venue/TeeTickets.astro';
 import { buttonClasses } from '../lib/buttons';
 import { getVenue } from '../lib/venues';
 import linksmasDaySixFlyer from '../assets/images/linksmas-day-06-lakeville.webp';
+import linksmasDaySevenFlyer from '../assets/images/linksmas-day-07-lakeville.webp';
 import linksmasDaySixStillwaterFlyer from '../assets/images/linksmas-day-06-stillwater.webp';
 import LinksmasDay from '../components/venue/LinksmasDay.astro';
 import lakevilleTuesday from '../assets/images/half-price-tuesdays-lakeville.jpg';
@@ -45,6 +46,13 @@ const linksmasDays = [
     flyer: linksmasDaySixFlyer,
     theme: 'Santa’s Tailgate',
     offer: 'Tailgate Bay for $129 (normally $149).',
+  },
+  {
+    ordinal: '7th',
+    when: 'Valid only on December 7',
+    flyer: linksmasDaySevenFlyer,
+    theme: 'Merry Monday',
+    offer: '$35 per hour per bay, 8am to 5pm.',
   },
 ];
 
