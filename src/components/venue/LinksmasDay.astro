@@ -2,6 +2,10 @@
 /**
  * One 25 Days of LinksMas offer on `/specials`: the flyer beside the same facts
  * as HTML text. Used by both venue sections, so the two cannot drift apart.
+ *
+ * A day with `bothLocations` has one flyer for both venues (it names both), and
+ * is shown in each venue's section. Give it a `cta` when the button should go
+ * somewhere other than the venue's booking page (a gift card offer, say).
  */
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
@@ -15,15 +19,24 @@ interface Props {
     flyer: ImageMetadata;
     theme: string;
     offer: string;
+    bothLocations?: boolean;
+    cta?: { label: string; href: string };
   };
   venueName: 'Lakeville' | 'Stillwater';
   phone?: string;
+  /** Every venue's phone, for a `bothLocations` day. */
+  allPhones?: { name: string; phone: string }[];
   bookingUrl?: string;
   /** The first article under a section heading takes the heavier rule. */
   first: boolean;
 }
 
-const { day, venueName, phone, bookingUrl, first } = Astro.props;
+const { day, venueName, phone, allPhones = [], bookingUrl, first } = Astro.props;
+
+const both = day.bothLocations === true;
+const where = both ? 'Lakeville & Stillwater' : venueName;
+const contacts = both ? allPhones : phone ? [{ name: venueName, phone }] : [];
+const callText = contacts.map((c) => (both ? `${c.name} ${c.phone}` : c.phone)).join(' or ');
 
 /** The fine print along the foot of every LinksMas flyer. */
 const terms =
@@ -38,30 +51,49 @@ const terms =
       width={560}
       quality={22}
       sizes="(min-width: 1024px) 480px, 100vw"
-      alt={`Flyer for the ${day.ordinal} Day of the 25 Days of LinksMas at The Links of ${venueName}, ${day.theme}: ${day.offer} ${day.when}. ${phone ? `Call ${phone} or visit` : 'Visit'} thelinks.golf for more information. ${venueName} location only. ${terms}`}
+      alt={`Flyer for the ${day.ordinal} Day of the 25 Days of LinksMas at The Links of ${where}, ${day.theme}: ${day.offer} ${day.when}. ${callText ? `Call ${callText} or visit` : 'Visit'} thelinks.golf for more information. ${both ? 'Valid at both locations.' : `${venueName} location only.`} ${terms}`}
       class="w-full"
     />
     <div>
-      <p class="caps-label text-label-sm text-inkMuted">25 Days of LinksMas · {venueName} Location Only</p>
+      <p class="caps-label text-label-sm text-inkMuted">
+        25 Days of LinksMas · {both ? 'Both Locations' : `${venueName} Location Only`}
+      </p>
       <h3 class="mt-s3 text-row leading-display font-extrabold tracking-display text-ink">
         The {day.ordinal} Day of the 25 Days of LinksMas
       </h3>
       <p class="mt-s3 text-body leading-body font-bold text-ink">{day.theme} · {day.when}</p>
       <p class="mt-s5 border-l-slab border-ember pl-s4 text-lead leading-body text-inkBody">{day.offer}</p>
       {
-        phone && (
+        contacts.length > 0 && (
           <p class="mt-s5 text-body leading-body text-inkBody">
             Call{' '}
-            <a href={telHref(phone)} class="underline">
-              {phone}
-            </a>{' '}
+            {contacts.map((c, i) => (
+              <>
+                {i > 0 && ' or '}
+                {both && `${c.name} `}
+                <a href={telHref(c.phone)} class="underline">
+                  {c.phone}
+                </a>
+              </>
+            ))}{' '}
             for more information.
           </p>
         )
       }
       <p class="mt-s5 text-small leading-body text-inkMuted">{terms}</p>
       {
-        bookingUrl && (
+        day.cta && (
+          <a
+            href={day.cta.href}
+            class={buttonClasses('md', 'primary') + ' mt-s6'}
+            data-analytics="specials:linksmas-cta"
+          >
+            {day.cta.label} <span aria-hidden="true">→</span>
+          </a>
+        )
+      }
+      {
+        !day.cta && bookingUrl && (
           <a
             href={bookingUrl}
             class={buttonClasses('md', 'primary') + ' mt-s6'}
