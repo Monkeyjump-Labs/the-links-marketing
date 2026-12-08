@@ -23,8 +23,8 @@ import SectionHead from '../components/venue/SectionHead.astro';
 import TeeTickets from '../components/venue/TeeTickets.astro';
 import { buttonClasses } from '../lib/buttons';
 import { getVenue } from '../lib/venues';
-import linksmasDayEightFlyer from '../assets/images/linksmas-day-08-both.webp';
 import linksmasDayNineFlyer from '../assets/images/linksmas-day-09-both.webp';
+import linksmasDayTenFlyer from '../assets/images/linksmas-day-10-lakeville.webp';
 import LinksmasDay from '../components/venue/LinksmasDay.astro';
 import lakevilleTuesday from '../assets/images/half-price-tuesdays-lakeville.jpg';
 import stillwaterTuesday from '../assets/images/half-price-tuesdays-stillwater.webp';
@@ -41,16 +41,6 @@ const showHalfPriceTuesdays = false;
  * A LinksMas offer with one flyer for both venues. It is listed in each venue's
  * section, so take it out of BOTH lists below when it ends (same for the next one).
  */
-const giftCardDay = {
-  ordinal: '8th',
-  when: 'Valid through December 8',
-  flyer: linksmasDayEightFlyer,
-  theme: '10% off gift cards',
-  offer: '10% off gift cards with code ONTHE8THDAY. $25 minimum load.',
-  bothLocations: true,
-  cta: { label: 'Buy a gift card', href: '/gift-cards/' },
-};
-
 const wackyWednesdayDay = {
   ordinal: '9th',
   when: 'Valid only on December 9',
@@ -61,9 +51,18 @@ const wackyWednesdayDay = {
 };
 
 /** One entry per LinksMas flyer, per venue, shown in this order. */
-const linksmasDays = [giftCardDay, wackyWednesdayDay];
+const linksmasDays = [
+  wackyWednesdayDay,
+  {
+    ordinal: '10th',
+    when: 'Valid only on December 10',
+    flyer: linksmasDayTenFlyer,
+    theme: 'Thirsty Thursday',
+    offer: '$12 domestic beer pitchers and $5 off any pizza, all day.',
+  },
+];
 
-const stillwaterLinksmasDays = [giftCardDay, wackyWednesdayDay];
+const stillwaterLinksmasDays = [wackyWednesdayDay];
 
 const lakeville = await getVenue('lakeville');
 const stillwater = await getVenue('stillwater');
