@@ -25,6 +25,7 @@ import { buttonClasses } from '../lib/buttons';
 import { getVenue } from '../lib/venues';
 import linksmasDayNineFlyer from '../assets/images/linksmas-day-09-both.webp';
 import linksmasDayTenFlyer from '../assets/images/linksmas-day-10-lakeville.webp';
+import linksmasDayTenStillwaterFlyer from '../assets/images/linksmas-day-10-stillwater.webp';
 import LinksmasDay from '../components/venue/LinksmasDay.astro';
 import lakevilleTuesday from '../assets/images/half-price-tuesdays-lakeville.jpg';
 import stillwaterTuesday from '../assets/images/half-price-tuesdays-stillwater.webp';
@@ -62,7 +63,16 @@ const linksmasDays = [
   },
 ];
 
-const stillwaterLinksmasDays = [wackyWednesdayDay];
+const stillwaterLinksmasDays = [
+  wackyWednesdayDay,
+  {
+    ordinal: '10th',
+    when: 'Valid only on December 10',
+    flyer: linksmasDayTenStillwaterFlyer,
+    theme: 'Thirsty Thursday',
+    offer: '$12 domestic beer pitchers and $5 off any 16-inch pizza, all day. Golfers only.',
+  },
+];
 
 const lakeville = await getVenue('lakeville');
 const stillwater = await getVenue('stillwater');
