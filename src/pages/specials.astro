@@ -24,6 +24,7 @@ import TeeTickets from '../components/venue/TeeTickets.astro';
 import { buttonClasses } from '../lib/buttons';
 import { getVenue } from '../lib/venues';
 import linksmasDayEightFlyer from '../assets/images/linksmas-day-08-both.webp';
+import linksmasDayNineFlyer from '../assets/images/linksmas-day-09-both.webp';
 import LinksmasDay from '../components/venue/LinksmasDay.astro';
 import lakevilleTuesday from '../assets/images/half-price-tuesdays-lakeville.jpg';
 import stillwaterTuesday from '../assets/images/half-price-tuesdays-stillwater.webp';
@@ -38,7 +39,7 @@ const showHalfPriceTuesdays = false;
 
 /**
  * A LinksMas offer with one flyer for both venues. It is listed in each venue's
- * section, so take it out of BOTH lists below when it ends.
+ * section, so take it out of BOTH lists below when it ends (same for the next one).
  */
 const giftCardDay = {
   ordinal: '8th',
@@ -50,10 +51,19 @@ const giftCardDay = {
   cta: { label: 'Buy a gift card', href: '/gift-cards/' },
 };
 
-/** One entry per LinksMas flyer, per venue, shown in this order. */
-const linksmasDays = [giftCardDay];
+const wackyWednesdayDay = {
+  ordinal: '9th',
+  when: 'Valid only on December 9',
+  flyer: linksmasDayNineFlyer,
+  theme: 'Wacky Wednesday',
+  offer: 'Join the contest and your first drink is free. Choose a domestic can or tap, a rail drink, soda or coffee.',
+  bothLocations: true,
+};
 
-const stillwaterLinksmasDays = [giftCardDay];
+/** One entry per LinksMas flyer, per venue, shown in this order. */
+const linksmasDays = [giftCardDay, wackyWednesdayDay];
+
+const stillwaterLinksmasDays = [giftCardDay, wackyWednesdayDay];
 
 const lakeville = await getVenue('lakeville');
 const stillwater = await getVenue('stillwater');
