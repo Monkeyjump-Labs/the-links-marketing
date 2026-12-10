@@ -23,9 +23,9 @@ import SectionHead from '../components/venue/SectionHead.astro';
 import TeeTickets from '../components/venue/TeeTickets.astro';
 import { buttonClasses } from '../lib/buttons';
 import { getVenue } from '../lib/venues';
-import linksmasDayNineFlyer from '../assets/images/linksmas-day-09-both.webp';
 import linksmasDayTenFlyer from '../assets/images/linksmas-day-10-lakeville.webp';
 import linksmasDayTenStillwaterFlyer from '../assets/images/linksmas-day-10-stillwater.webp';
+import linksmasDayElevenFlyer from '../assets/images/linksmas-day-11-both.webp';
 import vikingsTailgateFlyer from '../assets/images/vikings-tailgate-lakeville.webp';
 import LinksmasDay from '../components/venue/LinksmasDay.astro';
 import lakevilleTuesday from '../assets/images/half-price-tuesdays-lakeville.jpg';
@@ -43,18 +43,18 @@ const showHalfPriceTuesdays = false;
  * A LinksMas offer with one flyer for both venues. It is listed in each venue's
  * section, so take it out of BOTH lists below when it ends (same for the next one).
  */
-const wackyWednesdayDay = {
-  ordinal: '9th',
-  when: 'Valid only on December 9',
-  flyer: linksmasDayNineFlyer,
-  theme: 'Wacky Wednesday',
-  offer: 'Join the contest and your first drink is free. Choose a domestic can or tap, a rail drink, soda or coffee.',
+const fridayGivingDay = {
+  ordinal: '11th',
+  when: 'Valid now through end of day December 11',
+  flyer: linksmasDayElevenFlyer,
+  theme: 'Friday Giving',
+  offer: '20% off gift cards. Use promo code FRIDAYGIVING26.',
   bothLocations: true,
+  cta: { label: 'Buy a gift card', href: '/gift-cards/' },
 };
 
 /** One entry per LinksMas flyer, per venue, shown in this order. */
 const linksmasDays = [
-  wackyWednesdayDay,
   {
     ordinal: '10th',
     when: 'Valid only on December 10',
@@ -62,6 +62,7 @@ const linksmasDays = [
     theme: 'Thirsty Thursday',
     offer: '$12 domestic beer pitchers and $5 off any pizza, all day.',
   },
+  fridayGivingDay,
   {
     ordinal: '',
     when: 'Thursday, December 10, 2026',
@@ -77,7 +78,6 @@ const linksmasDays = [
 ];
 
 const stillwaterLinksmasDays = [
-  wackyWednesdayDay,
   {
     ordinal: '10th',
     when: 'Valid only on December 10',
@@ -85,6 +85,7 @@ const stillwaterLinksmasDays = [
     theme: 'Thirsty Thursday',
     offer: '$12 domestic beer pitchers and $5 off any 16-inch pizza, all day. Golfers only.',
   },
+  fridayGivingDay,
 ];
 
 const lakeville = await getVenue('lakeville');
