@@ -1,5 +1,5 @@
 {
-  "name": "The Links Winter Floating League - Session I",
+  "name": "The Links Winter Floating League - Session II",
   "venue": "both",
   "order": 6,
   "state": "open",
@@ -7,12 +7,12 @@
   "oneLiner": "A two-person scramble that plays across both locations: your team plays against the field from The Links of Lakeville and The Links of Stillwater together.",
   "beginnerNote": "A scramble is the friendliest format there is: you both hit, you take the better ball and go again from there. Handicaps level the field, so nobody has to card a bad hole on their own.",
   "night": "Every week, play any day, any time we are open, Sunday through Saturday. It's a floating league, we make it easy!",
-  "weeks": 10,
-  "price": "$700 per team",
+  "weeks": 14,
+  "price": "$600 per team",
   "prizes": "Based on field size",
-  "registerUrl": "https://ply.golf/league/152",
+  "registerUrl": "https://ply.golf/league/151",
   "season": "2027 Winter",
   "published": true,
-  "format": "Scramble league. 2 players per team. 18 holes on the simulator. Handicapped at 80%. 10 weeks, skipping the Christmas and New Year's holiday weeks. Teams play against the field from both Lakeville and Stillwater. The team's handicap updates after each league week, from the team's own scores.",
-  "startDate": "League runs 11/29/2026 – 2/14/2027. Registration deadline: 11/28/2026."
+  "format": "Scramble league. 2 players per team. 18 holes on the simulator. Handicapped at 80%. 14 weeks. Teams play against the field from both Lakeville and Stillwater. The team's handicap updates after each league week, from the team's own scores.",
+  "startDate": "League runs 1/10/2027 – 4/17/2027. Registration deadline: 1/9/2027."
 }
