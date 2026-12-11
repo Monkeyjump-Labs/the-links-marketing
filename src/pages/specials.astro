@@ -24,6 +24,7 @@ import TeeTickets from '../components/venue/TeeTickets.astro';
 import { buttonClasses } from '../lib/buttons';
 import { getVenue } from '../lib/venues';
 import linksmasDayElevenFlyer from '../assets/images/linksmas-day-11-both.webp';
+import linksmasDayTwelveFlyer from '../assets/images/linksmas-day-12-both.webp';
 import LinksmasDay from '../components/venue/LinksmasDay.astro';
 import lakevilleTuesday from '../assets/images/half-price-tuesdays-lakeville.jpg';
 import stillwaterTuesday from '../assets/images/half-price-tuesdays-stillwater.webp';
@@ -50,10 +51,19 @@ const fridayGivingDay = {
   cta: { label: 'Buy a gift card', href: '/gift-cards/' },
 };
 
-/** One entry per LinksMas flyer, per venue, shown in this order. */
-const linksmasDays = [fridayGivingDay];
+const bucketOfCheerDay = {
+  ordinal: '12th',
+  when: 'Valid only on December 12',
+  flyer: linksmasDayTwelveFlyer,
+  theme: 'Bucket of Cheer',
+  offer: 'Domestic beer buckets for $24, while supplies last.',
+  bothLocations: true,
+};
 
-const stillwaterLinksmasDays = [fridayGivingDay];
+/** One entry per LinksMas flyer, per venue, shown in this order. */
+const linksmasDays = [fridayGivingDay, bucketOfCheerDay];
+
+const stillwaterLinksmasDays = [fridayGivingDay, bucketOfCheerDay];
 
 const lakeville = await getVenue('lakeville');
 const stillwater = await getVenue('stillwater');
