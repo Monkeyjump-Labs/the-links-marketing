@@ -23,10 +23,8 @@ import SectionHead from '../components/venue/SectionHead.astro';
 import TeeTickets from '../components/venue/TeeTickets.astro';
 import { buttonClasses } from '../lib/buttons';
 import { getVenue } from '../lib/venues';
-import linksmasDayTenFlyer from '../assets/images/linksmas-day-10-lakeville.webp';
-import linksmasDayTenStillwaterFlyer from '../assets/images/linksmas-day-10-stillwater.webp';
 import linksmasDayElevenFlyer from '../assets/images/linksmas-day-11-both.webp';
-import vikingsTailgateFlyer from '../assets/images/vikings-tailgate-lakeville.webp';
+import linksmasDayTwelveFlyer from '../assets/images/linksmas-day-12-both.webp';
 import LinksmasDay from '../components/venue/LinksmasDay.astro';
 import lakevilleTuesday from '../assets/images/half-price-tuesdays-lakeville.jpg';
 import stillwaterTuesday from '../assets/images/half-price-tuesdays-stillwater.webp';
@@ -53,40 +51,19 @@ const fridayGivingDay = {
   cta: { label: 'Buy a gift card', href: '/gift-cards/' },
 };
 
-/** One entry per LinksMas flyer, per venue, shown in this order. */
-const linksmasDays = [
-  {
-    ordinal: '10th',
-    when: 'Valid only on December 10',
-    flyer: linksmasDayTenFlyer,
-    theme: 'Thirsty Thursday',
-    offer: '$12 domestic beer pitchers and $5 off any pizza, all day.',
-  },
-  fridayGivingDay,
-  {
-    ordinal: '',
-    when: 'Thursday, December 10, 2026',
-    flyer: vikingsTailgateFlyer,
-    theme: 'Vikings vs. Patriots',
-    eyebrow: 'Game day special · Lakeville Location Only',
-    heading: 'Vikings Tailgate Special',
-    offer: 'Golf, beer, football. Skol! The tailgate package is $129.',
-    details: ['2 hours of sim golf', '1 large pizza', '1 beer tower', '1 appetizer', 'Double the package for $199'],
-    terms: 'Not valid with any other discount or promotion.',
-    alt: 'Flyer for the Vikings Tailgate Special at The Links of Lakeville, Vikings vs. Patriots, Thursday, December 10, 2026. Golf, beer, football, skol. 2 hours of sim golf, 1 large pizza, 1 beer tower and 1 app for $129. Double the package for $199. TheLinks.Golf, 612-699-0526. Not valid with any other discount or promotion.',
-  },
-];
+const bucketOfCheerDay = {
+  ordinal: '12th',
+  when: 'Valid only on December 12',
+  flyer: linksmasDayTwelveFlyer,
+  theme: 'Bucket of Cheer',
+  offer: 'Domestic beer buckets for $24, while supplies last.',
+  bothLocations: true,
+};
 
-const stillwaterLinksmasDays = [
-  {
-    ordinal: '10th',
-    when: 'Valid only on December 10',
-    flyer: linksmasDayTenStillwaterFlyer,
-    theme: 'Thirsty Thursday',
-    offer: '$12 domestic beer pitchers and $5 off any 16-inch pizza, all day. Golfers only.',
-  },
-  fridayGivingDay,
-];
+/** One entry per LinksMas flyer, per venue, shown in this order. */
+const linksmasDays = [fridayGivingDay, bucketOfCheerDay];
+
+const stillwaterLinksmasDays = [fridayGivingDay, bucketOfCheerDay];
 
 const lakeville = await getVenue('lakeville');
 const stillwater = await getVenue('stillwater');
