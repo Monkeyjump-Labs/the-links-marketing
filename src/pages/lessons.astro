@@ -101,16 +101,15 @@ const coaches = [
   },
   {
     name: 'David Anderson',
-    title: 'Assistant Golf Professional',
+    title: 'Teaching Pro',
     credentials: [
-      'On staff at The Meadows at Mystic Lake since 2022',
-      'Played collegiate golf at the University of St. Thomas',
-      'Head Boys Varsity Golf Coach, Eden Prairie High School, 2020–2022',
-      'Former director of the Get a Grip Youth Golf League',
-      'Spent summers caddying at private clubs around the Twin Cities',
+      'Teaching Pro at Bent Creek Golf Club, a private club located in Eden Prairie, MN',
+      'Former First Assistant Golf Professional at The Meadows at Mystic Lake in Prior Lake, MN',
+      'Former Head Boys Varsity Golf Coach at Eden Prairie High School in Eden Prairie, MN',
+      'Played DIII Men’s College Golf at the University of St. Thomas in St. Paul, MN',
     ],
     philosophy:
-      'Golf has a different meaning for everyone. I believe it is one of the best activities one can do for their mental and physical health. My teaching is centered around being an active listener, goal setting, and crafting a personalized plan for each and every student. This is a game of a lifetime, so why not learn the tools to get the most enjoyment out of your game.',
+      'My teaching is centered around being an active listener, goal setting, and crafting a personalized plan for every student. We will utilize a combination of digital, physical, and mental tools. The objective is to get the most out of YOUR game.\n\nIn addition to the amazing GolfZon technology available at The Links, I utilize an app called V1 Coach. Powered by V1 Sports, this is used specifically for the golf swing and video analysis. Each student can create a profile, thus giving them access to a vault of their swing videos, comparative models, drawing tools, and voice-overs. V1 Coach will help further enhance your improvement AND enjoyment.\n\nGolf is one of the best activities for your mental and physical health. Why not learn how to gain these benefits? It is the game of a lifetime!',
     email: 'Danderson210@gmail.com',
     phone: '952-334-4449',
   },
@@ -255,7 +254,7 @@ const formats = [
     <section class="mt-section" id="coaches">
       <h2 class="text-3xl font-bold">The coaches</h2>
       <p class="mt-3 max-w-2xl text-inkMuted">
-        Four independent instructors teach at Lakeville. They are not employees — you contact them directly, agree a
+        Three independent instructors teach at Lakeville. They are not employees — you contact them directly, agree a
         time, and they teach in our bays. Pick whoever fits; if you are not sure, email any of them and say so.
       </p>
 
@@ -275,7 +274,7 @@ const formats = [
               {coach.philosophy && (
                 <div class="mt-4 border-l-slab border-primary pl-4">
                   <p class="caps-label text-inkMuted">How they teach</p>
-                  <p class="mt-1 text-sm text-inkBody italic">{coach.philosophy}</p>
+                  <p class="mt-1 text-sm whitespace-pre-line text-inkBody italic">{coach.philosophy}</p>
                 </div>
               )}
               <p class="mt-4 text-sm">
