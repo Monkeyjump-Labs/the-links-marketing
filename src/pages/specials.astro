@@ -23,8 +23,8 @@ import SectionHead from '../components/venue/SectionHead.astro';
 import TeeTickets from '../components/venue/TeeTickets.astro';
 import { buttonClasses } from '../lib/buttons';
 import { getVenue } from '../lib/venues';
-import linksmasDayFourteenFlyer from '../assets/images/linksmas-day-14-both.webp';
 import linksmasDayFifteenFlyer from '../assets/images/linksmas-day-15-both.webp';
+import linksmasDaySixteenFlyer from '../assets/images/linksmas-day-16-both.webp';
 import LinksmasDay from '../components/venue/LinksmasDay.astro';
 import lakevilleTuesday from '../assets/images/half-price-tuesdays-lakeville.jpg';
 import stillwaterTuesday from '../assets/images/half-price-tuesdays-stillwater.webp';
@@ -41,16 +41,6 @@ const showHalfPriceTuesdays = false;
  * A LinksMas offer with one flyer for both venues. It is listed in each venue's
  * section, so take it out of BOTH lists below when it ends (same for the next one).
  */
-const membershipStockingDay = {
-  ordinal: '14th',
-  when: 'Valid only on December 14',
-  flyer: linksmasDayFourteenFlyer,
-  theme: 'Membership Stocking',
-  offer: 'Buy any monthly membership and get 15% off. You must call the store for the 15% off.',
-  bothLocations: true,
-  cta: { label: 'See memberships', href: '/memberships/' },
-};
-
 const unwrapDay = {
   ordinal: '15th',
   when: 'Valid only on December 15',
@@ -60,10 +50,19 @@ const unwrapDay = {
   bothLocations: true,
 };
 
-/** One entry per LinksMas flyer, per venue, shown in this order. */
-const linksmasDays = [membershipStockingDay, unwrapDay];
+const jingleWingsDay = {
+  ordinal: '16th',
+  when: 'Valid only on December 16',
+  flyer: linksmasDaySixteenFlyer,
+  theme: 'Jingle Wings',
+  offer: '$3 off wings, all day.',
+  bothLocations: true,
+};
 
-const stillwaterLinksmasDays = [membershipStockingDay, unwrapDay];
+/** One entry per LinksMas flyer, per venue, shown in this order. */
+const linksmasDays = [unwrapDay, jingleWingsDay];
+
+const stillwaterLinksmasDays = [unwrapDay, jingleWingsDay];
 
 const lakeville = await getVenue('lakeville');
 const stillwater = await getVenue('stillwater');
