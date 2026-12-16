@@ -23,8 +23,8 @@ import SectionHead from '../components/venue/SectionHead.astro';
 import TeeTickets from '../components/venue/TeeTickets.astro';
 import { buttonClasses } from '../lib/buttons';
 import { getVenue } from '../lib/venues';
-import linksmasDayFifteenFlyer from '../assets/images/linksmas-day-15-both.webp';
 import linksmasDaySixteenFlyer from '../assets/images/linksmas-day-16-both.webp';
+import linksmasDaySeventeenFlyer from '../assets/images/linksmas-day-17-both.webp';
 import LinksmasDay from '../components/venue/LinksmasDay.astro';
 import lakevilleTuesday from '../assets/images/half-price-tuesdays-lakeville.jpg';
 import stillwaterTuesday from '../assets/images/half-price-tuesdays-stillwater.webp';
@@ -41,15 +41,6 @@ const showHalfPriceTuesdays = false;
  * A LinksMas offer with one flyer for both venues. It is listed in each venue's
  * section, so take it out of BOTH lists below when it ends (same for the next one).
  */
-const unwrapDay = {
-  ordinal: '15th',
-  when: 'Valid only on December 15',
-  flyer: linksmasDayFifteenFlyer,
-  theme: 'Unwrap 25% Off',
-  offer: '25% off bay time.',
-  bothLocations: true,
-};
-
 const jingleWingsDay = {
   ordinal: '16th',
   when: 'Valid only on December 16',
@@ -59,10 +50,19 @@ const jingleWingsDay = {
   bothLocations: true,
 };
 
-/** One entry per LinksMas flyer, per venue, shown in this order. */
-const linksmasDays = [unwrapDay, jingleWingsDay];
+const oldFashionedDay = {
+  ordinal: '17th',
+  when: 'Valid only on December 17',
+  flyer: linksmasDaySeventeenFlyer,
+  theme: 'Old Fashioned Thursday',
+  offer: '$9 Old Fashioneds, all day.',
+  bothLocations: true,
+};
 
-const stillwaterLinksmasDays = [unwrapDay, jingleWingsDay];
+/** One entry per LinksMas flyer, per venue, shown in this order. */
+const linksmasDays = [jingleWingsDay, oldFashionedDay];
+
+const stillwaterLinksmasDays = [jingleWingsDay, oldFashionedDay];
 
 const lakeville = await getVenue('lakeville');
 const stillwater = await getVenue('stillwater');
