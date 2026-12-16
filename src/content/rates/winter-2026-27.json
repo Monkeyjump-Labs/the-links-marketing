@@ -8,13 +8,13 @@
     {
       "label": "Bay rental — off-peak",
       "price": "$45 / hour",
-      "eligibility": "Per bay. Monday to Friday 8am–5pm, and Sunday 5pm to close",
+      "eligibility": "Per bay. Monday to Friday 8am–5pm, and Sunday 5pm to close. Not on New Year's Day",
       "venue": "both"
     },
     {
       "label": "Bay rental — peak",
       "price": "$60 / hour",
-      "eligibility": "Per bay. Monday to Friday 5pm to close, all day Saturday, and Sunday 8am–5pm",
+      "eligibility": "Per bay. Monday to Friday 5pm to close, all day Saturday, Sunday 8am–5pm, and all day New Year's Day",
       "venue": "both"
     },
     {
