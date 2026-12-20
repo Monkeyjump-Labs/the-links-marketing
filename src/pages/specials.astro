@@ -23,8 +23,9 @@ import SectionHead from '../components/venue/SectionHead.astro';
 import TeeTickets from '../components/venue/TeeTickets.astro';
 import { buttonClasses } from '../lib/buttons';
 import { getVenue } from '../lib/venues';
-import linksmasDayEighteenFlyer from '../assets/images/linksmas-day-18-both.webp';
-import linksmasDayNineteenFlyer from '../assets/images/linksmas-day-19-both.webp';
+import linksmasDayTwentyFlyer from '../assets/images/linksmas-day-20-lakeville.webp';
+import linksmasDayTwentyStillwaterFlyer from '../assets/images/linksmas-day-20-stillwater.webp';
+import linksmasDayTwentyOneFlyer from '../assets/images/linksmas-day-21-both.webp';
 import LinksmasDay from '../components/venue/LinksmasDay.astro';
 import lakevilleTuesday from '../assets/images/half-price-tuesdays-lakeville.jpg';
 import stillwaterTuesday from '../assets/images/half-price-tuesdays-stillwater.webp';
@@ -37,34 +38,39 @@ import stillwaterTuesday from '../assets/images/half-price-tuesdays-stillwater.w
  */
 const showHalfPriceTuesdays = false;
 
-/**
- * A LinksMas offer with one flyer for both venues. It is listed in each venue's
- * section, so take it out of BOTH lists below when it ends (same for the next one).
- */
-const tgifDay = {
-  ordinal: '18th',
-  when: 'Valid through end of day December 18',
-  flyer: linksmasDayEighteenFlyer,
-  theme: 'TGIF',
-  offer:
-    '18% off gift cards. Use promo code HOLIDAY18. Plus, wear an ugly sweater today and tag us in a post, and your first drink is free.',
-  bothLocations: true,
-  cta: { label: 'Buy a gift card', href: '/gift-cards/' },
+const snowDayTailgate = {
+  ordinal: '20th',
+  when: 'Valid only on December 20',
+  flyer: linksmasDayTwentyFlyer,
+  theme: 'Snow Day Tailgate',
+  offer: 'Tailgate Bay for $139, plus a free pitcher of domestic beer.',
 };
 
-const pizzaPartyDay = {
-  ordinal: '19th',
-  when: 'Valid only on December 19',
-  flyer: linksmasDayNineteenFlyer,
-  theme: 'Pizza Party Saturday',
-  offer: 'A large pizza and a domestic beer bucket for $39, all day. Golf not required.',
+const bowlAndGolfDay = {
+  ordinal: '20th',
+  when: 'Valid only on December 20',
+  flyer: linksmasDayTwentyStillwaterFlyer,
+  theme: 'Bowl and Golf with Santa',
+  offer: '$45 per bay special, plus free cookies and cocoa.',
+};
+
+/**
+ * One flyer naming both venues. When listing it under both, take it out of BOTH
+ * lists below when it ends.
+ */
+const solsticeDay = {
+  ordinal: '21st',
+  when: 'Valid only on December 21',
+  flyer: linksmasDayTwentyOneFlyer,
+  theme: 'Longest Night of the Year',
+  offer: 'It’s the winter solstice: bays are $35 an hour, all day.',
   bothLocations: true,
 };
 
 /** One entry per LinksMas flyer, per venue, shown in this order. */
-const linksmasDays = [tgifDay, pizzaPartyDay];
+const linksmasDays = [snowDayTailgate, solsticeDay];
 
-const stillwaterLinksmasDays = [tgifDay, pizzaPartyDay];
+const stillwaterLinksmasDays = [bowlAndGolfDay, solsticeDay];
 
 const lakeville = await getVenue('lakeville');
 const stillwater = await getVenue('stillwater');
