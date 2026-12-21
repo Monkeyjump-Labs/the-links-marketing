@@ -23,9 +23,8 @@ import SectionHead from '../components/venue/SectionHead.astro';
 import TeeTickets from '../components/venue/TeeTickets.astro';
 import { buttonClasses } from '../lib/buttons';
 import { getVenue } from '../lib/venues';
-import linksmasDayTwentyFlyer from '../assets/images/linksmas-day-20-lakeville.webp';
-import linksmasDayTwentyStillwaterFlyer from '../assets/images/linksmas-day-20-stillwater.webp';
 import linksmasDayTwentyOneFlyer from '../assets/images/linksmas-day-21-both.webp';
+import linksmasDayTwentyTwoFlyer from '../assets/images/linksmas-day-22-both.webp';
 import LinksmasDay from '../components/venue/LinksmasDay.astro';
 import lakevilleTuesday from '../assets/images/half-price-tuesdays-lakeville.jpg';
 import stillwaterTuesday from '../assets/images/half-price-tuesdays-stillwater.webp';
@@ -37,22 +36,6 @@ import stillwaterTuesday from '../assets/images/half-price-tuesdays-stillwater.w
  * Nothing is deleted. To bring it back, change this to `true` and save.
  */
 const showHalfPriceTuesdays = false;
-
-const snowDayTailgate = {
-  ordinal: '20th',
-  when: 'Valid only on December 20',
-  flyer: linksmasDayTwentyFlyer,
-  theme: 'Snow Day Tailgate',
-  offer: 'Tailgate Bay for $139, plus a free pitcher of domestic beer.',
-};
-
-const bowlAndGolfDay = {
-  ordinal: '20th',
-  when: 'Valid only on December 20',
-  flyer: linksmasDayTwentyStillwaterFlyer,
-  theme: 'Bowl and Golf with Santa',
-  offer: '$45 per bay special, plus free cookies and cocoa.',
-};
 
 /**
  * One flyer naming both venues. When listing it under both, take it out of BOTH
@@ -67,10 +50,20 @@ const solsticeDay = {
   bothLocations: true,
 };
 
-/** One entry per LinksMas flyer, per venue, shown in this order. */
-const linksmasDays = [snowDayTailgate, solsticeDay];
+const stockingStufferDay = {
+  ordinal: '22nd',
+  when: 'Valid now through end of day December 22',
+  flyer: linksmasDayTwentyTwoFlyer,
+  theme: 'Stocking Stuffer Day',
+  offer: '15% off gift cards.',
+  bothLocations: true,
+  cta: { label: 'Buy a gift card', href: '/gift-cards/' },
+};
 
-const stillwaterLinksmasDays = [bowlAndGolfDay, solsticeDay];
+/** One entry per LinksMas flyer, per venue, shown in this order. */
+const linksmasDays = [solsticeDay, stockingStufferDay];
+
+const stillwaterLinksmasDays = [solsticeDay, stockingStufferDay];
 
 const lakeville = await getVenue('lakeville');
 const stillwater = await getVenue('stillwater');
