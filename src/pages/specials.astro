@@ -23,8 +23,8 @@ import SectionHead from '../components/venue/SectionHead.astro';
 import TeeTickets from '../components/venue/TeeTickets.astro';
 import { buttonClasses } from '../lib/buttons';
 import { getVenue } from '../lib/venues';
-import linksmasDayTwentyOneFlyer from '../assets/images/linksmas-day-21-both.webp';
 import linksmasDayTwentyTwoFlyer from '../assets/images/linksmas-day-22-both.webp';
+import linksmasDayTwentyThreeFlyer from '../assets/images/linksmas-day-23-both.webp';
 import LinksmasDay from '../components/venue/LinksmasDay.astro';
 import lakevilleTuesday from '../assets/images/half-price-tuesdays-lakeville.jpg';
 import stillwaterTuesday from '../assets/images/half-price-tuesdays-stillwater.webp';
@@ -41,15 +41,6 @@ const showHalfPriceTuesdays = false;
  * One flyer naming both venues. When listing it under both, take it out of BOTH
  * lists below when it ends.
  */
-const solsticeDay = {
-  ordinal: '21st',
-  when: 'Valid only on December 21',
-  flyer: linksmasDayTwentyOneFlyer,
-  theme: 'Longest Night of the Year',
-  offer: 'It’s the winter solstice: bays are $35 an hour, all day.',
-  bothLocations: true,
-};
-
 const stockingStufferDay = {
   ordinal: '22nd',
   when: 'Valid now through end of day December 22',
@@ -60,10 +51,19 @@ const stockingStufferDay = {
   cta: { label: 'Buy a gift card', href: '/gift-cards/' },
 };
 
-/** One entry per LinksMas flyer, per venue, shown in this order. */
-const linksmasDays = [solsticeDay, stockingStufferDay];
+const homeForHolidaysDay = {
+  ordinal: '23rd',
+  when: 'Valid only on December 23',
+  flyer: linksmasDayTwentyThreeFlyer,
+  theme: 'Home for the Holidays',
+  offer: 'Groups of 2 or more get a free pitcher of beer, with a minimum of 2 hours booked.',
+  bothLocations: true,
+};
 
-const stillwaterLinksmasDays = [solsticeDay, stockingStufferDay];
+/** One entry per LinksMas flyer, per venue, shown in this order. */
+const linksmasDays = [stockingStufferDay, homeForHolidaysDay];
+
+const stillwaterLinksmasDays = [stockingStufferDay, homeForHolidaysDay];
 
 const lakeville = await getVenue('lakeville');
 const stillwater = await getVenue('stillwater');
