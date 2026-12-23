@@ -23,7 +23,6 @@ import SectionHead from '../components/venue/SectionHead.astro';
 import TeeTickets from '../components/venue/TeeTickets.astro';
 import { buttonClasses } from '../lib/buttons';
 import { getVenue } from '../lib/venues';
-import linksmasDayTwentyTwoFlyer from '../assets/images/linksmas-day-22-both.webp';
 import linksmasDayTwentyThreeFlyer from '../assets/images/linksmas-day-23-both.webp';
 import LinksmasDay from '../components/venue/LinksmasDay.astro';
 import lakevilleTuesday from '../assets/images/half-price-tuesdays-lakeville.jpg';
@@ -41,29 +40,20 @@ const showHalfPriceTuesdays = false;
  * One flyer naming both venues. When listing it under both, take it out of BOTH
  * lists below when it ends.
  */
-const stockingStufferDay = {
-  ordinal: '22nd',
-  when: 'Valid now through end of day December 22',
-  flyer: linksmasDayTwentyTwoFlyer,
-  theme: 'Stocking Stuffer Day',
-  offer: '15% off gift cards.',
-  bothLocations: true,
-  cta: { label: 'Buy a gift card', href: '/gift-cards/' },
-};
-
-const homeForHolidaysDay = {
+const eveEveDay = {
   ordinal: '23rd',
   when: 'Valid only on December 23',
   flyer: linksmasDayTwentyThreeFlyer,
-  theme: 'Home for the Holidays',
-  offer: 'Groups of 2 or more get a free pitcher of beer, with a minimum of 2 hours booked.',
+  theme: 'The Christmas Eve-Eve Tee-Off',
+  offer:
+    '25% off bay time, all day. Plus Home for the Holidays: groups of 2 or more get a free pitcher of beer, with a minimum of 2 hours booked.',
   bothLocations: true,
 };
 
 /** One entry per LinksMas flyer, per venue, shown in this order. */
-const linksmasDays = [stockingStufferDay, homeForHolidaysDay];
+const linksmasDays = [eveEveDay];
 
-const stillwaterLinksmasDays = [stockingStufferDay, homeForHolidaysDay];
+const stillwaterLinksmasDays = [eveEveDay];
 
 const lakeville = await getVenue('lakeville');
 const stillwater = await getVenue('stillwater');
