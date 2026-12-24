@@ -23,7 +23,7 @@ import SectionHead from '../components/venue/SectionHead.astro';
 import TeeTickets from '../components/venue/TeeTickets.astro';
 import { buttonClasses } from '../lib/buttons';
 import { getVenue } from '../lib/venues';
-import linksmasDayTwentyThreeFlyer from '../assets/images/linksmas-day-23-both.webp';
+import linksmasDayTwentyFourFlyer from '../assets/images/linksmas-day-24-both.webp';
 import LinksmasDay from '../components/venue/LinksmasDay.astro';
 import lakevilleTuesday from '../assets/images/half-price-tuesdays-lakeville.jpg';
 import stillwaterTuesday from '../assets/images/half-price-tuesdays-stillwater.webp';
@@ -40,20 +40,20 @@ const showHalfPriceTuesdays = false;
  * One flyer naming both venues. When listing it under both, take it out of BOTH
  * lists below when it ends.
  */
-const eveEveDay = {
-  ordinal: '23rd',
-  when: 'Valid only on December 23',
-  flyer: linksmasDayTwentyThreeFlyer,
-  theme: 'The Christmas Eve-Eve Tee-Off',
+const christmasEveDay = {
+  ordinal: '24th',
+  when: 'Valid only on December 24',
+  flyer: linksmasDayTwentyFourFlyer,
+  theme: 'A Christmas Miracle',
   offer:
-    '25% off bay time, all day. Plus Home for the Holidays: groups of 2 or more get a free pitcher of beer, with a minimum of 2 hours booked.',
+    '25% off bay time. Plus Happy Hour all day: two for one domestic beer (cans or taps) and rail drinks. We close at 5 PM for Christmas Eve.',
   bothLocations: true,
 };
 
 /** One entry per LinksMas flyer, per venue, shown in this order. */
-const linksmasDays = [eveEveDay];
+const linksmasDays = [christmasEveDay];
 
-const stillwaterLinksmasDays = [eveEveDay];
+const stillwaterLinksmasDays = [christmasEveDay];
 
 const lakeville = await getVenue('lakeville');
 const stillwater = await getVenue('stillwater');
