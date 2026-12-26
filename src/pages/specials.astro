@@ -23,7 +23,7 @@ import SectionHead from '../components/venue/SectionHead.astro';
 import TeeTickets from '../components/venue/TeeTickets.astro';
 import { buttonClasses } from '../lib/buttons';
 import { getVenue } from '../lib/venues';
-import linksmasDayTwentyFiveFlyer from '../assets/images/linksmas-day-25-both.webp';
+import swingmasFlyer from '../assets/images/swingmas-both.webp';
 import LinksmasDay from '../components/venue/LinksmasDay.astro';
 import lakevilleTuesday from '../assets/images/half-price-tuesdays-lakeville.jpg';
 import stillwaterTuesday from '../assets/images/half-price-tuesdays-stillwater.webp';
@@ -40,20 +40,23 @@ const showHalfPriceTuesdays = false;
  * One flyer naming both venues. When listing it under both, take it out of BOTH
  * lists below when it ends.
  */
-const christmasDay = {
-  ordinal: '25th',
-  when: 'Valid only on December 25',
-  flyer: linksmasDayTwentyFiveFlyer,
-  theme: 'Christmas Day Online Bonus',
-  offer: 'Buy gift cards online and get 20% off, until midnight. We’re closed on Christmas Day.',
+const swingmasWeekend = {
+  eyebrow: 'Holiday Weekend · Both Locations',
+  heading: 'Merry Swingmas!',
+  when: 'Saturday, December 26 after 1 PM, and all day Sunday, December 27',
+  flyer: swingmasFlyer,
+  theme: 'This weekend',
+  offer: '$45 per hour.',
+  alt: 'Flyer for Merry Swingmas at The Links of Lakeville and Stillwater: $45 per hour, Saturday, December 26 after 1 PM and all day Sunday, December 27.',
+  /* The flyer carries no fine print, so none is added. */
+  terms: '',
   bothLocations: true,
-  cta: { label: 'Buy a gift card', href: '/gift-cards/' },
 };
 
 /** One entry per LinksMas flyer, per venue, shown in this order. */
-const linksmasDays = [christmasDay];
+const linksmasDays = [swingmasWeekend];
 
-const stillwaterLinksmasDays = [christmasDay];
+const stillwaterLinksmasDays = [swingmasWeekend];
 
 const lakeville = await getVenue('lakeville');
 const stillwater = await getVenue('stillwater');
@@ -63,7 +66,7 @@ const metadata = {
   metaTitle: 'Specials — The Links, Lakeville & Stillwater MN',
   metaDescription: showHalfPriceTuesdays
     ? 'Half-Price Tuesdays at The Links in Lakeville and Stillwater, plus gift cards.'
-    : '25 Days of LinksMas at The Links in Lakeville and Stillwater, plus gift cards.',
+    : 'Merry Swingmas at The Links in Lakeville and Stillwater, plus gift cards.',
 };
 
 /** Jump tickets in the hero, one per venue section that renders. */
@@ -96,7 +99,7 @@ const tickets = [
         {
           showHalfPriceTuesdays
             ? 'Half-price simulator bays every Tuesday, at both locations. Lakeville also has specials this week.'
-            : '25 Days of LinksMas at both locations, and gift cards for either location.'
+            : 'Merry Swingmas at both locations this weekend, and gift cards for either location.'
         }
       </p>
       {

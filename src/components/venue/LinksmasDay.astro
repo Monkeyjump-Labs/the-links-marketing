@@ -18,7 +18,8 @@ import { telHref } from '../../lib/venues';
 
 interface Props {
   day: {
-    ordinal: string;
+    /** The LinksMas day, such as '5th'. Leave out on a special that has its own heading and alt. */
+    ordinal?: string;
     when: string;
     flyer: ImageMetadata;
     theme: string;
@@ -105,7 +106,7 @@ const finePrint = day.terms ?? terms;
           </p>
         )
       }
-      <p class="mt-s5 text-small leading-body text-inkMuted">{finePrint}</p>
+      {finePrint && <p class="mt-s5 text-small leading-body text-inkMuted">{finePrint}</p>}
       {
         day.cta && (
           <a
