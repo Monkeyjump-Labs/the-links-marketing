@@ -24,6 +24,7 @@ import TeeTickets from '../components/venue/TeeTickets.astro';
 import { buttonClasses } from '../lib/buttons';
 import { getVenue } from '../lib/venues';
 import swingmasFlyer from '../assets/images/swingmas-both.webp';
+import vikingsTailgateFlyer from '../assets/images/vikings-tailgate-dec-26-lakeville.webp';
 import LinksmasDay from '../components/venue/LinksmasDay.astro';
 import lakevilleTuesday from '../assets/images/half-price-tuesdays-lakeville.jpg';
 import stillwaterTuesday from '../assets/images/half-price-tuesdays-stillwater.webp';
@@ -53,8 +54,20 @@ const swingmasWeekend = {
   bothLocations: true,
 };
 
-/** One entry per LinksMas flyer, per venue, shown in this order. */
-const linksmasDays = [swingmasWeekend];
+/** Lakeville only. Take it out of the Lakeville list after December 26. */
+const vikingsTailgate = {
+  eyebrow: 'Vikings Tailgate · Lakeville Location Only',
+  heading: 'Vikings Tailgate Special',
+  when: 'Saturday, December 26, 2026, after 5 PM',
+  flyer: vikingsTailgateFlyer,
+  theme: 'Vikings vs. Commanders',
+  offer: '2 hours of sim golf, 1 large pizza, 1 beer tower and 1 app for $129. Double the package for $199.',
+  alt: 'Flyer for the Vikings Tailgate Special at The Links of Lakeville, Vikings vs. Commanders, Saturday, December 26, 2026, after 5 PM: 2 hours of sim golf, 1 large pizza, 1 beer tower and 1 app for $129. Double the package for $199. Call 612-699-0526 or visit thelinks.golf. Not valid with any other discount or promotion.',
+  terms: 'Not valid with any other discount or promotion.',
+};
+
+/** One entry per flyer, per venue, shown in this order. */
+const linksmasDays = [swingmasWeekend, vikingsTailgate];
 
 const stillwaterLinksmasDays = [swingmasWeekend];
 
