@@ -24,6 +24,7 @@ import TeeTickets from '../components/venue/TeeTickets.astro';
 import { buttonClasses } from '../lib/buttons';
 import { getVenue } from '../lib/venues';
 import lastWeekFlyer from '../assets/images/last-week-2026-stillwater.webp';
+import newYearsEveFlyer from '../assets/images/new-years-eve-2026-lakeville.webp';
 import LinksmasDay from '../components/venue/LinksmasDay.astro';
 import lakevilleTuesday from '../assets/images/half-price-tuesdays-lakeville.jpg';
 import stillwaterTuesday from '../assets/images/half-price-tuesdays-stillwater.webp';
@@ -52,10 +53,23 @@ const lastWeekOfTheYear = {
   terms: 'Not valid with any other discount or promotion. We reserve the right to cancel the promotion at any time.',
 };
 
+/** Lakeville only. Take it out of the Lakeville list after December 31, 2026. */
+const newYearsEve = {
+  eyebrow: 'New Year’s Eve · Lakeville Location Only',
+  heading: 'New Year’s Eve Celebration',
+  when: 'Thursday, December 31, 2026',
+  flyer: newYearsEveFlyer,
+  theme: 'Ring in the New Year',
+  offer: '$129 package: up to 3 hours of bay time, 1 pizza, 1 app and 1 beer tower.',
+  alt: 'Flyer for the New Year’s Eve Celebration at The Links of Lakeville: a $129 package with up to 3 hours of bay time, 1 pizza, 1 app and 1 beer tower.',
+  /* The flyer carries no fine print, so none is added. */
+  terms: '',
+};
+
 /** One entry per flyer, per venue, shown in this order. */
 const stillwaterLinksmasDays = [lastWeekOfTheYear];
 
-const linksmasDays: typeof stillwaterLinksmasDays = [];
+const linksmasDays = [newYearsEve];
 
 const lakeville = await getVenue('lakeville');
 const stillwater = await getVenue('stillwater');
@@ -65,7 +79,7 @@ const metadata = {
   metaTitle: 'Specials — The Links, Lakeville & Stillwater MN',
   metaDescription: showHalfPriceTuesdays
     ? 'Half-Price Tuesdays at The Links in Lakeville and Stillwater, plus gift cards.'
-    : 'Year-end bay time special at The Links of Stillwater, plus gift cards for Lakeville and Stillwater.',
+    : 'Year-end specials at The Links in Lakeville and Stillwater, plus gift cards.',
 };
 
 /** Jump tickets in the hero, one per venue section that renders. */
@@ -103,7 +117,7 @@ const tickets = [
         {
           showHalfPriceTuesdays
             ? 'Half-price simulator bays every Tuesday, at both locations. Lakeville also has specials this week.'
-            : '$45 bay time at Stillwater through January 2, and gift cards for either location.'
+            : 'A New Year’s Eve package in Lakeville, $45 bay time at Stillwater through January 2, and gift cards for either location.'
         }
       </p>
       {
