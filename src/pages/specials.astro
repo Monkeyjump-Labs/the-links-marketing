@@ -23,8 +23,8 @@ import SectionHead from '../components/venue/SectionHead.astro';
 import TeeTickets from '../components/venue/TeeTickets.astro';
 import { buttonClasses } from '../lib/buttons';
 import { getVenue } from '../lib/venues';
-import swingmasFlyer from '../assets/images/swingmas-both.webp';
-import vikingsTailgateFlyer from '../assets/images/vikings-tailgate-dec-26-lakeville.webp';
+import lastWeekFlyer from '../assets/images/last-week-2026-stillwater.webp';
+import newYearsEveFlyer from '../assets/images/new-years-eve-2026-lakeville.webp';
 import LinksmasDay from '../components/venue/LinksmasDay.astro';
 import lakevilleTuesday from '../assets/images/half-price-tuesdays-lakeville.jpg';
 import stillwaterTuesday from '../assets/images/half-price-tuesdays-stillwater.webp';
@@ -38,38 +38,38 @@ import stillwaterTuesday from '../assets/images/half-price-tuesdays-stillwater.w
 const showHalfPriceTuesdays = false;
 
 /**
- * One flyer naming both venues. When listing it under both, take it out of BOTH
- * lists below when it ends.
+ * Stillwater only. Take it out of the Stillwater list after January 2, 2027.
+ * A flyer that names both venues takes `bothLocations: true` and goes in both
+ * lists below.
  */
-const swingmasWeekend = {
-  eyebrow: 'Holiday Weekend · Both Locations',
-  heading: 'Merry Swingmas!',
-  when: 'Saturday, December 26 after 1 PM, and all day Sunday, December 27',
-  flyer: swingmasFlyer,
-  theme: 'This weekend',
-  offer: '$45 per hour.',
-  alt: 'Flyer for Merry Swingmas at The Links of Lakeville and Stillwater: $45 per hour, Saturday, December 26 after 1 PM and all day Sunday, December 27.',
-  /* The flyer carries no fine print, so none is added. */
-  terms: '',
-  bothLocations: true,
+const lastWeekOfTheYear = {
+  eyebrow: 'Year-End Special · Stillwater Location Only',
+  heading: 'Last Week of 2026!',
+  when: 'Through end of day January 2, 2027',
+  flyer: lastWeekFlyer,
+  theme: 'End the year with a round',
+  offer: '$45 bay time, all day, every day.',
+  alt: 'Flyer for the Last Week of 2026 at The Links of Stillwater: $45 bay time, all day, every day, through end of day January 2, 2027. Call 612-699-0527 or visit thelinks.golf. Not valid with any other discount or promotion. We reserve the right to cancel the promotion at any time.',
+  terms: 'Not valid with any other discount or promotion. We reserve the right to cancel the promotion at any time.',
 };
 
-/** Lakeville only. Take it out of the Lakeville list after December 26. */
-const vikingsTailgate = {
-  eyebrow: 'Vikings Tailgate · Lakeville Location Only',
-  heading: 'Vikings Tailgate Special',
-  when: 'Saturday, December 26, 2026, after 5 PM',
-  flyer: vikingsTailgateFlyer,
-  theme: 'Vikings vs. Commanders',
-  offer: '2 hours of sim golf, 1 large pizza, 1 beer tower and 1 app for $129. Double the package for $199.',
-  alt: 'Flyer for the Vikings Tailgate Special at The Links of Lakeville, Vikings vs. Commanders, Saturday, December 26, 2026, after 5 PM: 2 hours of sim golf, 1 large pizza, 1 beer tower and 1 app for $129. Double the package for $199. Call 612-699-0526 or visit thelinks.golf. Not valid with any other discount or promotion.',
-  terms: 'Not valid with any other discount or promotion.',
+/** Lakeville only. Take it out of the Lakeville list after December 31, 2026. */
+const newYearsEve = {
+  eyebrow: 'New Year’s Eve · Lakeville Location Only',
+  heading: 'New Year’s Eve Celebration',
+  when: 'Thursday, December 31, 2026',
+  flyer: newYearsEveFlyer,
+  theme: 'Ring in the New Year',
+  offer: '$129 package: up to 3 hours of bay time, 1 pizza, 1 app and 1 beer tower.',
+  alt: 'Flyer for the New Year’s Eve Celebration at The Links of Lakeville: a $129 package with up to 3 hours of bay time, 1 pizza, 1 app and 1 beer tower.',
+  /* The flyer carries no fine print, so none is added. */
+  terms: '',
 };
 
 /** One entry per flyer, per venue, shown in this order. */
-const linksmasDays = [swingmasWeekend, vikingsTailgate];
+const stillwaterLinksmasDays = [lastWeekOfTheYear];
 
-const stillwaterLinksmasDays = [swingmasWeekend];
+const linksmasDays = [newYearsEve];
 
 const lakeville = await getVenue('lakeville');
 const stillwater = await getVenue('stillwater');
@@ -79,12 +79,17 @@ const metadata = {
   metaTitle: 'Specials — The Links, Lakeville & Stillwater MN',
   metaDescription: showHalfPriceTuesdays
     ? 'Half-Price Tuesdays at The Links in Lakeville and Stillwater, plus gift cards.'
-    : 'Merry Swingmas at The Links in Lakeville and Stillwater, plus gift cards.',
+    : 'Year-end specials at The Links in Lakeville and Stillwater, plus gift cards.',
 };
 
 /** Jump tickets in the hero, one per venue section that renders. */
 const tickets = [
-  { slug: 'lakeville', title: 'Lakeville', where: 'South Metro', show: true },
+  {
+    slug: 'lakeville',
+    title: 'Lakeville',
+    where: 'South Metro',
+    show: linksmasDays.length > 0 || showHalfPriceTuesdays,
+  },
   {
     slug: 'stillwater',
     title: 'Stillwater',
@@ -112,7 +117,7 @@ const tickets = [
         {
           showHalfPriceTuesdays
             ? 'Half-price simulator bays every Tuesday, at both locations. Lakeville also has specials this week.'
-            : 'Merry Swingmas at both locations this weekend, and gift cards for either location.'
+            : 'A New Year’s Eve package in Lakeville, $45 bay time at Stillwater through January 2, and gift cards for either location.'
         }
       </p>
       {
@@ -123,76 +128,74 @@ const tickets = [
     </div>
   </section>
 
-  {/* LAKEVILLE */}
-  <section class="scroll-mt-s8 bg-white" id="lakeville">
-    <div class="mx-auto max-w-content px-gutter py-section lg:px-gutter-lg lg:py-section-lg">
-      <SectionHead>Lakeville Specials</SectionHead>
-      {
-        showHalfPriceTuesdays && (
-          <article class="border-t-score border-navy py-s7">
-            <div class="grid gap-s7 lg:grid-cols-2 lg:items-start lg:gap-s9">
-              <Image
-                src={lakevilleTuesday}
-                widths={[480, 720]}
-                width={720}
-                quality={60}
-                sizes="(min-width: 1024px) 480px, 100vw"
-                alt="Flyer for Half-Price Tuesdays at The Links: 50% off all simulator bays, $9 Coors pitchers, and $3 domestic cans, tap and rail drinks."
-                class="w-full"
-              />
-              <div>
-                <p class="caps-label text-label-sm text-inkMuted">Every Tuesday · Lakeville Location Only</p>
-                <h3 class="mt-s3 text-row leading-display font-extrabold tracking-display text-ink">
-                  Half-Price Tuesdays
-                </h3>
-                <p class="mt-s5 border-l-slab border-ember pl-s4 text-lead leading-body text-inkBody">
-                  50% off all simulator bays.
-                </p>
-                <ul class="mt-s5 list-disc space-y-s2 pl-s6 text-body leading-body text-inkBody">
-                  <li>$9 Coors pitchers</li>
-                  <li>$3 domestic cans, tap and rail drinks</li>
-                </ul>
-                {lakeville && (
-                  <a
-                    href={lakeville.data.bookingUrl}
-                    class={buttonClasses('md', 'primary') + ' mt-s6'}
-                    target="_blank"
-                    rel="noopener"
-                    data-analytics="specials:book-lakeville-tuesday"
-                  >
-                    Book your bay <span aria-hidden="true">→</span>
-                    <span class="sr-only">(opens the Lakeville booking page in a new tab)</span>
-                  </a>
-                )}
+  {/* LAKEVILLE. Hidden when it has no offer and Tuesdays is switched off. */}
+  {
+    (linksmasDays.length > 0 || showHalfPriceTuesdays) && (
+      <section class="scroll-mt-s8 bg-white" id="lakeville">
+        <div class="mx-auto max-w-content px-gutter py-section lg:px-gutter-lg lg:py-section-lg">
+          <SectionHead>Lakeville Specials</SectionHead>
+          {showHalfPriceTuesdays && (
+            <article class="border-t-score border-navy py-s7">
+              <div class="grid gap-s7 lg:grid-cols-2 lg:items-start lg:gap-s9">
+                <Image
+                  src={lakevilleTuesday}
+                  widths={[480, 720]}
+                  width={720}
+                  quality={60}
+                  sizes="(min-width: 1024px) 480px, 100vw"
+                  alt="Flyer for Half-Price Tuesdays at The Links: 50% off all simulator bays, $9 Coors pitchers, and $3 domestic cans, tap and rail drinks."
+                  class="w-full"
+                />
+                <div>
+                  <p class="caps-label text-label-sm text-inkMuted">Every Tuesday · Lakeville Location Only</p>
+                  <h3 class="mt-s3 text-row leading-display font-extrabold tracking-display text-ink">
+                    Half-Price Tuesdays
+                  </h3>
+                  <p class="mt-s5 border-l-slab border-ember pl-s4 text-lead leading-body text-inkBody">
+                    50% off all simulator bays.
+                  </p>
+                  <ul class="mt-s5 list-disc space-y-s2 pl-s6 text-body leading-body text-inkBody">
+                    <li>$9 Coors pitchers</li>
+                    <li>$3 domestic cans, tap and rail drinks</li>
+                  </ul>
+                  {lakeville && (
+                    <a
+                      href={lakeville.data.bookingUrl}
+                      class={buttonClasses('md', 'primary') + ' mt-s6'}
+                      target="_blank"
+                      rel="noopener"
+                      data-analytics="specials:book-lakeville-tuesday"
+                    >
+                      Book your bay <span aria-hidden="true">→</span>
+                      <span class="sr-only">(opens the Lakeville booking page in a new tab)</span>
+                    </a>
+                  )}
+                </div>
               </div>
-            </div>
-          </article>
-        )
-      }
+            </article>
+          )}
 
-      {
-        /*
-        LINKSMAS. An offer good for one day only comes out of its venue's list at
-        the top afterwards. When both lists are empty, put the intro sentence and
-        search description back.
-      */
-      }
-      {
-        linksmasDays.map((day, i) => (
-          <LinksmasDay
-            day={day}
-            venueName="Lakeville"
-            phone={lakeville?.data.phone}
-            allPhones={allPhones}
-            bookingUrl={lakeville?.data.bookingUrl}
-            first={!showHalfPriceTuesdays && i === 0}
-          />
-        ))
-      }
-    </div>
-  </section>
+          {/*
+            LINKSMAS. An offer good for one day only comes out of its venue's list at
+            the top afterwards. When both lists are empty, put the intro sentence and
+            search description back.
+          */}
+          {linksmasDays.map((day, i) => (
+            <LinksmasDay
+              day={day}
+              venueName="Lakeville"
+              phone={lakeville?.data.phone}
+              allPhones={allPhones}
+              bookingUrl={lakeville?.data.bookingUrl}
+              first={!showHalfPriceTuesdays && i === 0}
+            />
+          ))}
+        </div>
+      </section>
+    )
+  }
 
-  {/* STILLWATER. Hidden when it has no LinksMas offer and Tuesdays is switched off. */}
+  {/* STILLWATER. Hidden when it has no offer and Tuesdays is switched off. */}
   {
     (stillwaterLinksmasDays.length > 0 || showHalfPriceTuesdays) && (
       <section class="scroll-mt-s8 bg-greige" id="stillwater">
