@@ -130,7 +130,7 @@ export const globalData = {
   },
 
   copyright: {
-    name: 'The Links',
+    name: 'UDBA 10 LLC - The Links of Lakeville & URN8 LLC - The Links of Stillwater',
     language: 'All rights reserved.',
   },
 };
