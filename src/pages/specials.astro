@@ -25,6 +25,7 @@ import { buttonClasses } from '../lib/buttons';
 import { getVenue } from '../lib/venues';
 import lastWeekFlyer from '../assets/images/last-week-2026-stillwater.webp';
 import newYearsEveFlyer from '../assets/images/new-years-eve-2026-lakeville.webp';
+import newYearsEveEveFlyer from '../assets/images/new-years-eve-eve-2026-lakeville.webp';
 import LinksmasDay from '../components/venue/LinksmasDay.astro';
 import lakevilleTuesday from '../assets/images/half-price-tuesdays-lakeville.jpg';
 import stillwaterTuesday from '../assets/images/half-price-tuesdays-stillwater.webp';
@@ -53,6 +54,19 @@ const lastWeekOfTheYear = {
   terms: 'Not valid with any other discount or promotion. We reserve the right to cancel the promotion at any time.',
 };
 
+/** Lakeville only. Take it out of the Lakeville list after December 30, 2026. */
+const newYearsEveEve = {
+  eyebrow: 'Happy Hour · Lakeville Location Only',
+  heading: 'New Year’s Eve Eve Happy Hour',
+  when: 'Wednesday, December 30, 2026, 4 PM to close',
+  flyer: newYearsEveEveFlyer,
+  theme: '$99 package',
+  offer: '2 hours of bay time, a large pizza and a domestic bucket for $99. Double the package for $149.',
+  alt: 'Flyer for the New Year’s Eve Eve Happy Hour at The Links of Lakeville, 4 PM to close: a $99 package with 2 hours of bay time, a large pizza and a domestic bucket. Double the package for $149. Call 612-699-0526 or visit thelinks.golf to book.',
+  terms:
+    'Not valid with any other discount or promotion. Valid only day of promotion. See store for more details. While supplies last if applicable. We reserve the right to cancel the promotion at any time.',
+};
+
 /** Lakeville only. Take it out of the Lakeville list after December 31, 2026. */
 const newYearsEve = {
   eyebrow: 'New Year’s Eve · Lakeville Location Only',
@@ -69,7 +83,7 @@ const newYearsEve = {
 /** One entry per flyer, per venue, shown in this order. */
 const stillwaterLinksmasDays = [lastWeekOfTheYear];
 
-const linksmasDays = [newYearsEve];
+const linksmasDays = [newYearsEveEve, newYearsEve];
 
 const lakeville = await getVenue('lakeville');
 const stillwater = await getVenue('stillwater');
@@ -117,7 +131,7 @@ const tickets = [
         {
           showHalfPriceTuesdays
             ? 'Half-price simulator bays every Tuesday, at both locations. Lakeville also has specials this week.'
-            : 'A New Year’s Eve package in Lakeville, $45 bay time at Stillwater through January 2, and gift cards for either location.'
+            : 'New Year’s specials in Lakeville, $45 bay time at Stillwater through January 2, and gift cards for either location.'
         }
       </p>
       {
