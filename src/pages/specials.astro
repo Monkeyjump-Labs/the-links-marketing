@@ -24,7 +24,6 @@ import TeeTickets from '../components/venue/TeeTickets.astro';
 import { buttonClasses } from '../lib/buttons';
 import { getVenue } from '../lib/venues';
 import lastWeekFlyer from '../assets/images/last-week-2026-stillwater.webp';
-import newYearsEveFlyer from '../assets/images/new-years-eve-2026-lakeville.webp';
 import newYearsDayFlyer from '../assets/images/new-years-day-2027-both.webp';
 import LinksmasDay from '../components/venue/LinksmasDay.astro';
 import lakevilleTuesday from '../assets/images/half-price-tuesdays-lakeville.jpg';
@@ -54,19 +53,6 @@ const lastWeekOfTheYear = {
   terms: 'Not valid with any other discount or promotion. We reserve the right to cancel the promotion at any time.',
 };
 
-/** Lakeville only. Take it out of the Lakeville list after December 31, 2026. */
-const newYearsEve = {
-  eyebrow: 'New Year’s Eve · Lakeville Location Only',
-  heading: 'New Year’s Eve Celebration',
-  when: 'Thursday, December 31, 2026',
-  flyer: newYearsEveFlyer,
-  theme: 'Ring in the New Year',
-  offer: '$129 package: up to 3 hours of bay time, 1 pizza, 1 app and 1 beer tower.',
-  alt: 'Flyer for the New Year’s Eve Celebration at The Links of Lakeville: a $129 package with up to 3 hours of bay time, 1 pizza, 1 app and 1 beer tower.',
-  /* The flyer carries no fine print, so none is added. */
-  terms: '',
-};
-
 /** Both venues. Take it out of BOTH lists below after January 1, 2027. */
 const newYearsDay = {
   eyebrow: 'New Year’s Day · Both Locations',
@@ -84,7 +70,7 @@ const newYearsDay = {
 /** One entry per flyer, per venue, shown in this order. */
 const stillwaterLinksmasDays = [newYearsDay, lastWeekOfTheYear];
 
-const linksmasDays = [newYearsEve, newYearsDay];
+const linksmasDays = [newYearsDay];
 
 const lakeville = await getVenue('lakeville');
 const stillwater = await getVenue('stillwater');
